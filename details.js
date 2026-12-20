@@ -19,16 +19,17 @@
     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return '';
     const d = new Date(`${value}T00:00:00Z`);
     return Number.isFinite(+d) && d.toISOString().slice(0,10)===value
-      ? `<time datetime="${value}">${new Intl.DateTimeFormat('ru-RU',{dateStyle:'long',timeZone:'UTC'}).format(d)}</time>` : '';
+      ? `<time datetime="${value}">${new Intl.DateTimeFormat(window.RTLC_I18N?.en ? 'en-GB' : 'ru-RU',{dateStyle:'long',timeZone:'UTC'}).format(d)}</time>` : '';
   };
   const cell = (label,value,escaped=false) => value ? `<div><dt>${esc(label)}</dt><dd>${escaped ? value : esc(value)}</dd></div>` : '';
   const questions = entries => entries.map(([question,answer]) => `<details class="detail-question"><summary>${esc(question)}</summary>${answer}</details>`).join('');
 
   window.RTLC_DETAIL = (p, backLink='#catalog') => {
     if (!p || typeof p !== 'object') return '';
+    p=window.RTLC_I18N?.project(p) || p;
     const back = /^#(?:catalog|projects)(?:\?.*)?$/.test(backLink) ? backLink : '#catalog';
     const title = p.title || p.ru || 'Карточка проекта';
-    const translated = p.ru && p.ru !== title ? p.ru : '';
+    const translated = !window.RTLC_I18N?.en && p.ru && p.ru !== title ? p.ru : '';
     const image = url(p.image), steam = url(p.steam), boosty = url(p.boosty), paid = url(p.paidUrl), free = url(p.download);
     const support = 'https://t.me/RTLC_Team';
     const source = url(p.source);
@@ -76,10 +77,19 @@
         return comment.origin==='https://boosty.to' && comment.pathname===original.pathname && /^\d+$/.test(comment.searchParams.get('comment')||'') ? comment.href : '';
       } catch { return ''; }
     };
+    const reviewTranslations = new Map([
+      ['Великолепный русифактор, играю с удовольствием! А текстуры вообще отвал бошки, моё почтение','Fantastic translation. I’m really enjoying the game! And the textures just blew me away. Hats off to you.'],
+      ['у вас очень хорошо получается! Продолжайте, ваша работа очень ценится!','You’re doing a great job! Keep it up, your work is really appreciated!'],
+      ['Спасибо огромное!!! Все работает)))','Thank you so much!!! Everything works :)'],
+      ['спасибо за русификатор по fallen aces. […]','Thanks for the Russian patch for Fallen Aces. […]'],
+      ['Респект ребята, спасибо','Respect, guys. Thank you.']
+    ]);
     const reviews = (Array.isArray(p.reviews) ? p.reviews : []).slice(0,4).flatMap(r => {
       if(typeof r?.name!=='string' || typeof r?.text!=='string' || !r.name.trim() || !r.text.trim())return [];
       const original=trustedPost(r.url);
-      return original ? [`<figure class="detail-review"><blockquote><p>${esc(r.text)}</p></blockquote><figcaption><b>${esc(r.name)}</b>${link(original,'Комментарий на Boosty','','boosty')}</figcaption></figure>`] : [];
+      const translatedReview=window.RTLC_I18N?.en && reviewTranslations.get(r.text);
+      const reviewBody=translatedReview ? '<blockquote><p>'+esc(translatedReview)+'</p></blockquote><details class="detail-question"><summary>Original review in Russian</summary><p lang="ru">'+esc(r.text)+'</p></details>' : '<blockquote lang="ru"><p>'+esc(r.text)+'</p></blockquote>';
+      return original ? [`<figure class="detail-review">${reviewBody}<figcaption><b>${esc(r.name)}</b>${link(original,'Комментарий на Boosty','','boosty')}</figcaption></figure>`] : [];
     }).join('');
     const main = panel('Об игре','info',aboutGame) +
       panel('О переводе и установка','download',translationCopy+installation||'<p>Перевод в работе. Инструкция появится после выхода.</p>') +

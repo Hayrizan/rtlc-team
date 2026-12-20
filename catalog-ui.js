@@ -1,6 +1,5 @@
 (() => {
   'use strict';
-  const ranges = ['from','to'];
   const dimensions = [
     ['genre','Жанр','Все жанры'],
     ['type','Тип','Все типы'],
@@ -9,8 +8,8 @@
   const sortLabels = [['new','Сначала новые'],['old','Сначала ранние'],['az','По названию: А–Я'],['za','По названию: Я–А'],['catalog','Порядок каталога']];
   const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
   const icon = name => window.rtlcIcon?.(name) || '';
-  const collator = new Intl.Collator('ru',{numeric:true,sensitivity:'base'});
-  const dateFormatter = new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+  const collator = new Intl.Collator(window.RTLC_I18N?.en ? 'en' : 'ru',{numeric:true,sensitivity:'base'});
+  const dateFormatter = new Intl.DateTimeFormat(window.RTLC_I18N?.en ? 'en-GB' : 'ru-RU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
   const simple = v => typeof v === 'string' ? v.trim() : '';
   const entries = v => (Array.isArray(v) ? v : [v]).map(simple).filter(Boolean);
   const searchForm = value => simple(value).normalize('NFKC').toLocaleLowerCase('ru').replace(/ё/g,'е');
@@ -46,7 +45,8 @@
       categories:entries(raw.categories),
       tags:entries(raw.tags),
     };
-    entry.needle = searchForm([
+    const localized = window.RTLC_I18N?.project(raw) || raw;
+    entry.needle = searchForm([localized.summary, localized.genre,localized.type,localized.access,...entries(localized.tags),...entries(localized.boostyTags),
       entry.title,entry.ru,entry.genre,entry.type,entry.access,entry.date,entry.summary,entry.version,entry.id,
       ...entry.categories,...entry.tags,
     ].join(' '));
@@ -87,7 +87,7 @@
       </header>
       <form class="panel catalog-controls" role="search" aria-label="Поиск и фильтры каталога">
         <div class="catalog-search-row">
-          <label class="catalog-field catalog-search"><span>Поиск по каталогу</span><span class="catalog-input-wrap">${icon('search')}<input name="q" type="search" placeholder="Например, Lethal Company" maxlength="160" value="${esc(simple(params?.get('q')).slice(0,160))}"></span></label>
+          <label class="catalog-field catalog-search"><span>Поиск по каталогу</span><span class="catalog-input-wrap">${icon('search')}<input name="q" type="search" placeholder="Название игры или ключевое слово" maxlength="160" value="${esc(simple(params?.get('q')).slice(0,160))}"></span></label>
 
         </div>
         <div class="catalog-categories" role="group" aria-label="Категории">${categoryButtons}</div>
@@ -97,8 +97,6 @@
           <label class="catalog-field catalog-order"><span>Сортировка</span><select name="sort">${selectOptions(sortLabels,params?.get('sort')||'new')}</select></label>
         <div class="catalog-filter-grid" aria-label="Дополнительные фильтры">
           ${controls}
-          <label class="catalog-field"><span>Дата релиза, от</span><input name="from" type="date" value="${cleanDate(params?.get('from'))}"></label>
-          <label class="catalog-field"><span>Дата релиза, до</span><input name="to" type="date" value="${cleanDate(params?.get('to'))}"></label>
         </div>
           </div>
         </details>
@@ -119,7 +117,7 @@
     const inputs = form.elements;
     const advanced = view.querySelector('.catalog-advanced');
     const onNarrow = matchMedia('(max-width: 760px)');
-    const advancedParams = [...dimensions.map(([key])=>key),...ranges];
+    const advancedParams = dimensions.map(([key])=>key);
     function setAdvanced() {
       advanced.open = !onNarrow.matches || advancedParams.some(key=>params?.get(key)) || Boolean(params?.get('sort') && params.get('sort') !== 'new');
     }
@@ -132,20 +130,18 @@
       for (const [k,v] of Object.entries(state)) if (v && !(k==='sort' && v==='new')) next.set(k,v);
       const query = next.toString();
       const hash = '#catalog' + (query ? '?' + query : '');
-      if (location.hash !== hash) history.replaceState(history.state,'',hash);
+      if (location.hash !== hash) {history.replaceState(history.state,'',hash);document.dispatchEvent(new Event('rtlc-filters'));}
     }
     function render(sync=true) {
       const state = {
         cat:activeCat,q:inputs.namedItem('q').value.trim(),...Object.fromEntries(dimensions.map(([k])=>[k,inputs.namedItem(k).value])),
-        ...Object.fromEntries(ranges.map(k=>[k,cleanDate(inputs.namedItem(k).value)])),sort:inputs.namedItem('sort').value || 'new',
+        sort:inputs.namedItem('sort').value || 'new',
       };
       if (sync) writeHash(state);
       const words = searchForm(state.q).split(/\s+/).filter(Boolean);
-      const datesReversed = state.from && state.to && state.from > state.to;
-      const rows = datesReversed ? [] : data.filter(p => (!state.cat || p.categories.includes(state.cat)) && words.every(w=>p.needle.includes(w)) &&
+      const rows = data.filter(p => (!state.cat || p.categories.includes(state.cat)) && words.every(w=>p.needle.includes(w)) &&
         dimensions.every(([k])=>!state[k] || p[k]===state[k] ||
-          (k==='access' && p.access==='Бесплатный и эксклюзивный' && ['Бесплатный','Эксклюзивный'].includes(state[k]))) &&
-        (!state.from || p.date && p.date >= state.from) && (!state.to || p.date && p.date <= state.to));
+          (k==='access' && p.access==='Бесплатный и эксклюзивный' && ['Бесплатный','Эксклюзивный'].includes(state[k]))));
       if (state.sort === 'az' || state.sort==='za') rows.sort((a,b)=>collator.compare(a.title,b.title)*(state.sort==='az'?1:-1));
       if (state.sort==='new' || state.sort==='old') rows.sort((a,b)=> {
         if (!a.date || !b.date) return Number(Boolean(b.date))-Number(Boolean(a.date));
@@ -153,8 +149,7 @@
       });
       const hasFilter = Boolean(Object.entries(state).some(([k,v])=>k!=='sort'&&v));
       resetButton.hidden = !hasFilter && state.sort==='new';
-      count.textContent = datesReversed ? 'Дата начала должна быть не позже даты окончания.' :
-        hasFilter ? `Найдено: ${approxCount(rows.length)} из ${data.length}` : approxCount(data.length);
+      count.textContent = hasFilter ? `Найдено: ${approxCount(rows.length)} из ${data.length}` : approxCount(data.length);
       empty.hidden = rows.length > 0;
       cards.hidden = rows.length === 0;
       cards.innerHTML = rows.map(card).join('');
@@ -175,7 +170,7 @@
       if (catButton) { selectCat(catButton.dataset.cat); render(); }
       if (clearButton) {
         selectCat('');
-        for (const key of ['q',...dimensions.map(([k])=>k),...ranges]) inputs.namedItem(key).value='';
+        for (const key of ['q',...dimensions.map(([k])=>k)]) inputs.namedItem(key).value='';
         inputs.namedItem('sort').value='new';
         render();
         inputs.namedItem('q').focus();
@@ -187,6 +182,7 @@
   }
 
   function card(p) {
+    p=window.RTLC_I18N?.project(p) || p;
     const details = [p.type,p.genre].filter(Boolean).join(' · ');
     const badges = [p.access].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('');
     const tags = unique([...p.categories,...p.tags]).slice(0,4).map(t=>`<span>${esc(t)}</span>`).join('');
@@ -197,7 +193,7 @@
       <div class="catalog-card-body">
         ${badges ? `<div class="catalog-badges">${badges}</div>` : ''}
         <h2>${esc(p.title)}</h2>
-        ${p.ru && p.ru!==p.title ? `<p class="catalog-ru">${esc(p.ru)}</p>` : ''}
+        ${!window.RTLC_I18N?.en && p.ru && p.ru!==p.title ? `<p class="catalog-ru">${esc(p.ru)}</p>` : ''}
         ${details ? `<p class="catalog-meta">${esc(details)}</p>` : ''}
         ${p.summary ? `<p class="catalog-summary">${esc(p.summary)}</p>` : ''}
         ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ''}

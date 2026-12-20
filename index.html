@@ -23,6 +23,8 @@
   <link rel="stylesheet" href="./catalog-ui.css">
   <link rel="stylesheet" href="./details.css">
   <script defer src="./catalog.js"></script>
+  <script defer src="./catalog.en.js"></script>
+  <script defer src="./locale.js"></script>
   <script defer src="./icons.js"></script>
   <script defer src="./terminal.js"></script>
   <script defer src="./sound.js"></script>
@@ -56,6 +58,9 @@
         <div class="nav-socials" data-socials="compact"></div>
       </nav>
       <div class="top-tools">
+        <div class="lang-switch" id="site-languages" role="group" aria-label="Язык сайта">
+          <a hreflang="ru" lang="ru" href="?lang=ru" aria-label="Русский">RU</a><a hreflang="en" lang="en" href="?lang=en" aria-label="English">EN</a>
+        </div>
         <div class="head-socials" data-socials="compact"></div>
         <button id="searchButton" class="icon-btn" aria-label="Поиск по играм" title="Поиск по играм (/)"><i data-icon="search"></i></button>
         <button id="settingsButton" class="icon-btn" aria-label="Звук и анимация" title="Звук и анимация" aria-expanded="false" aria-controls="settings"><i data-icon="sliders"></i></button>
@@ -164,7 +169,7 @@
       <div class="features wrap">
         <a href="#catalog"><i data-icon="language"></i><span><b>Русификаторы</b><small>Текст, интерфейс, графика<br>и игровая озвучка</small></span></a>
         <a href="#projects"><i data-icon="pad"></i><span><b>Атмосферные игры</b><small>Инди, ретро, хорроры<br>и необычные проекты</small></span></a>
-        <a href="#projects"><i data-icon="grid"></i><span><b>Качество и точность</b><small>Адаптация, вычитка<br>и тестирование</small></span></a>
+        <a href="#projects"><i data-icon="grid"></i><span><b>Качество и точность</b><small>Адаптация текста<br>и проверка в игре</small></span></a>
         <a href="#support"><i data-icon="heart"></i><span><b>Помощь игрокам</b><small>Сбор отзывов, исправления<br>и поддержка в чате</small></span></a>
       </div>
       <div class="wrap modules">

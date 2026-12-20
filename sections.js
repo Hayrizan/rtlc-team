@@ -19,7 +19,7 @@
   ];
   const PEOPLE = [
     {name:'Hayrizan',role:'Перевод и локализация',projects:[],avatar:'',url:''},
-    {name:'Dima_Looper',role:'Вычитка и редактура',projects:[],avatar:'',url:''},
+    {name:'Dima_Looper',role:'Участник команды',projects:[],avatar:'',url:''},
   ];
   // Personal profile links belong on member cards, not the team channel bar.
   const MEMBER_LINKS = new Map([
@@ -69,7 +69,7 @@
     ${nav ? `<div class="actions section-actions">${nav}</div>` : ''}
   </header>`;
 
-  const formatter = new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'long', year:'numeric',timeZone:'UTC'});
+  const formatter = new Intl.DateTimeFormat(window.RTLC_I18N?.en ? 'en-GB' : 'ru-RU', {day:'numeric', month:'long', year:'numeric',timeZone:'UTC'});
   function date(value) {
     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return '';
     const parsed = new Date(value + 'T00:00:00Z');
@@ -82,7 +82,7 @@
     const undated = ['ultima-underworld','ultima-underworld-ii'].map(id=>projects.find(p=>p?.id===id))
       .filter(p=>p && text(p.title) && p.status === 'Вышел' && !date(p.date));
     return [...dated,...undated].map(p=>({
-      title:p.title, date:date(p.date), text:text(p.summary), url:hash(p.id), image:p.image,
+      title:(window.RTLC_I18N?.project(p) || p).title, date:date(p.date), text:text((window.RTLC_I18N?.project(p) || p).summary), url:hash(p.id), image:p.image,
     }));
   }
 
@@ -114,13 +114,14 @@
 
   function currentCard(p, isFirst) {
     const art = image(p.image,'section-project-image');
-    const title = text(p.ru) || text(p.title);
+    p=window.RTLC_I18N?.project(p) || p;
+    const title = window.RTLC_I18N?.en ? text(p.title) : text(p.ru) || text(p.title);
     return `<article class="panel section-project${isFirst ? ' section-project-feature' : ''}">
       <div class="section-project-top${art ? ' section-project-illustrated' : ''}">
         ${art}
         <div class="section-project-copy">${eyebrow(text(p.status) || 'Проект','layers')}
           <h2>${esc(title)}</h2>
-          ${p.ru && p.title && p.ru !== p.title ? `<p class="section-subtitle">${esc(p.title)}</p>` : ''}
+          ${!window.RTLC_I18N?.en && p.ru && p.title && p.ru !== p.title ? `<p class="section-subtitle">${esc(p.title)}</p>` : ''}
           ${text(p.summary) ? `<p>${esc(p.summary)}</p>` : ''}
           ${a(hash(p.id),'О проекте','right')}
         </div>
@@ -184,9 +185,14 @@
       (cards.length ? `<div class="section-members">${cards.join('')}</div>` : '') +
       `<section class="panel section-story">
         ${eyebrow('Как мы работаем','book')}<h2>От реплик до вывесок</h2>
-        <p>Работаем с играми на Unity, Unreal Engine и Godot. В Drug Lord Tycoon перевод включает игровой текст, интерфейс и графику. Для The Message from Deep Space важны и сами слова, и то, как игрок открывает их значения.</p>
-        <p>В карточках Ultima Underworld отмечены авторы исходных переводов: RTLC адаптировала их работу для Underworld Revisited, а не переводила игры с нуля.</p>
+        <p>Сначала разбираемся, где игрок встречает текст: в разговоре, меню, записке или прямо на вывеске. После перевода проверяем его в игре: реплика должна подходить персонажу, а надпись читаться на своём месте.</p>
+        <p>В карточке релиза указываем, кто переводил игру и какую часть работы выполнила наша команда. Если мы адаптировали существующий перевод, отдельно отмечаем его авторов.</p>
         ${a('#projects','Проекты в работе','layers')}
+      </section>
+      <section class="panel section-call">
+        ${icon('chat')}<div><h2>Разработчикам</h2>
+        <p>Хотите обсудить русскую локализацию вашей игры? Напишите нам в Telegram или Discord. Ссылку на игру и пару слов о проекте можно прислать сразу.</p></div>
+        ${a(SOCIALS.chat,'Связаться с командой','telegram','btn primary')}
       </section>
       <section class="panel section-call">
         ${icon('chat')}<div><h2>Хочешь помочь с переводом?</h2>

@@ -8,8 +8,8 @@
     GAME: ['ИГРА', 'АРКАДА'],
     EXIT: ['ВЫХОД', 'ЗАКРЫТЬ'],
   };
-  const WORDS = ['КАДР', 'РЕПЛИКА', 'ПЕРЕВОД'];
-  const DECOYS = [...'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЭЮЯ'];
+  const WORDS = window.RTLC_I18N?.en ? ['FILM','LINE','WORDS'] : ['КАДР', 'РЕПЛИКА', 'ПЕРЕВОД'];
+  const DECOYS = window.RTLC_I18N?.en ? [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'] : [...'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЭЮЯ'];
   const LANES = 5;
   let dialog, output, input, scrollBox, gameSlot, game, opener;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -93,7 +93,7 @@
           EXIT: 'закрыть терминал',
         };
         for (const [cmd, description] of Object.entries(descriptions)) {
-          list.append(item(cmd + ' / ' + COMMANDS[cmd][0] + ': ' + description));
+          list.append(item(window.RTLC_I18N?.en ? cmd + ': ' + window.RTLC_I18N.translate(description) : cmd + ' / ' + COMMANDS[cmd][0] + ': ' + description));
         }
         entry(list);
         break;

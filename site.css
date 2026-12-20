@@ -386,3 +386,13 @@ html[data-quality=off] *,html[data-quality=off] *::before,html[data-quality=off]
  #gallery #slide{margin-top:5px}
  .gallery-controls{margin-top:4px}
 }
+
+/* Language stays visible, including when navigation moves into the mobile menu. */
+.lang-switch{flex:none;display:inline-flex;align-items:center;margin-inline-end:6px;border:1px solid #62547b;border-radius:8px;overflow:hidden}
+.lang-switch a{display:grid;place-items:center;min-width:31px;min-height:34px;padding:3px 6px;font-size:.74rem;line-height:1;font-weight:700;letter-spacing:.025em;color:var(--muted)}
+.lang-switch a[aria-current=true]{background:#352440;color:var(--pink)}
+.lang-switch a:hover{color:white;background:#382b52}
+.lang-switch a:focus-visible{outline-offset:-3px}
+@media(min-width:1061px) and (max-width:1280px){.head-socials{display:none}}
+@media(max-width:500px){.lang-switch{margin-inline-end:2px}.lang-switch a{min-width:27px;min-height:38px;padding-inline:4px}}
+@media(max-width:375px){.top-tools{gap:0}.top-tools .icon-btn{min-width:34px}.head-row .brand-bear{width:26px;height:26px}}

@@ -49,7 +49,7 @@
   },true);
 
   const released = projects.filter(p=>p.status==='Вышел');
-  const suggestions = ['drug-lord-tycoon','endacopia','the-message-from-deep-space','ultima-underworld','schedule-i','playing-kafka','moral-dilemma','lethal-company','krypta-fm','lost-in-vivo','ultima-underworld-ii','fallen-aces'];
+  const suggestions = ['homebody','overboard','venba','drug-lord-tycoon','endacopia','the-message-from-deep-space','ultima-underworld','schedule-i','playing-kafka','moral-dilemma','lethal-company','krypta-fm','lost-in-vivo','ultima-underworld-ii','fallen-aces'];
   const editorMode= !Array.isArray(raw) || base!==source;
   const promoted=editorMode?released.filter(p=>p.featured):[];
   const picks=[...new Set([...promoted,...suggestions.map(id=>released.find(p=>p.id===id)),...released].filter(Boolean))].slice(0,12);
@@ -62,9 +62,10 @@
     const count=Math.ceil(picks.length/size);
     group=(group+Math.max(count,1))%Math.max(count,1);
     $('featured').innerHTML = picks.slice(group*size,(group+1)*size).map((p,i)=>{
+      p=window.RTLC_I18N?.project(p) || p;
       const source=imageURL(p.image);
       const kind = p.type==='Русификатор'?'Русификатор':p.type;
-      const access = /бесплатн/i.test(p.access) ? 'Бесплатно' : (/эксклюзив/i.test(p.access)?'Эксклюзив':'');
+      const access = /бесплатн|free/i.test(p.access) ? 'Бесплатно' : (/эксклюзив|exclusive/i.test(p.access)?'Эксклюзив':'');
       const hue = [...p.id].reduce((n,c)=>n+c.charCodeAt(0),0)%330;
       return `<a class="feat-card" href="#game/${encodeURIComponent(p.id)}" style="--h:${hue};animation-delay:${i*30}ms" aria-label="Подробнее: ${escape(p.title)}" title="${escape(p.title)}">
         ${source ? `<span class="feat-art"><img src="${escape(source)}" alt="" referrerpolicy="no-referrer" decoding="async"><span class="ru-mark">RU</span></span>` : ''}
@@ -201,7 +202,7 @@
       if(link.dataset.page===(view==='game'?'catalog':view))link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
     });
-    let title=names[view] || lastProject?.title || 'Проект не найден';
+    let title=names[view] || (window.RTLC_I18N?.project(lastProject) || lastProject)?.title || 'Проект не найден';
     document.title=`${title} • RTLC TEAM`;
     if(view==='catalog')window.RTLC_LIST.show(new URLSearchParams(query),wantSearch);
     else if(view==='game')page.innerHTML=lastProject?window.RTLC_DETAIL(lastProject,back):'<h1>Проект не найден</h1><p>Проверьте название игры в каталоге.</p><a class="btn primary" href="#catalog">Открыть каталог</a>';

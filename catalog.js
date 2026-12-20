@@ -1,5 +1,110 @@
 window.RTLC_CATALOG = [
   {
+    "id": "homebody",
+    "title": "Homebody",
+    "ru": "Домоседка",
+    "steam": "https://store.steampowered.com/app/1959350/",
+    "boosty": "https://boosty.to/rtlc/posts/3c41d7c1-3dbb-40d9-b9d7-0457a4521ee0",
+    "source": "https://boosty.to/rtlc/posts/3c41d7c1-3dbb-40d9-b9d7-0457a4521ee0",
+    "image": "assets/catalog-verified/homebody/header.webp",
+    "type": "Текст и текстуры",
+    "status": "Вышел",
+    "access": "Бесплатный",
+    "categories": [],
+    "featured": true,
+    "date": "2026-12-19",
+    "genre": "Психологический хоррор",
+    "summary": "Переведены диалоги, интерфейс, надписи на текстурах и подсказки к головоломкам.",
+    "install": [
+      "Скачайте архив с русификатором по ссылке на релиз.",
+      "Если обновляете русификатор, сначала уберите его старую папку из BepInEx/plugins.",
+      "Распакуйте архив в папку игры, рядом с Homebody.exe.",
+      "Запустите игру."
+    ],
+    "boostyTags": [
+      "текст",
+      "текстуры",
+      "бесплатный"
+    ],
+    "gameDescription": "В загородном доме ночь повторяется снова и снова. Эмили предстоит разгадать загадки дома и понять, что связывает её с друзьями.",
+    "compatible": "Steam, Windows",
+    "screenshots": [
+      "assets/catalog-verified/homebody/shot-1.webp",
+      "assets/catalog-verified/homebody/shot-2.webp",
+      "assets/catalog-verified/homebody/shot-3.webp",
+      "assets/catalog-verified/homebody/shot-4.webp"
+    ]
+  },
+  {
+    "id": "overboard",
+    "title": "Overboard!",
+    "ru": "За борт!",
+    "steam": "https://store.steampowered.com/app/1546920/",
+    "boosty": "https://boosty.to/rtlc/posts/a419f065-c585-4718-be48-89df9b7dd879",
+    "source": "https://boosty.to/rtlc/posts/a419f065-c585-4718-be48-89df9b7dd879",
+    "image": "assets/catalog-verified/overboard/header.webp",
+    "type": "Текст",
+    "status": "Вышел",
+    "access": "Бесплатный",
+    "categories": [],
+    "featured": true,
+    "date": "2026-12-17",
+    "genre": "Детектив",
+    "summary": "Русский перевод диалогов и интерфейса. Язык можно сменить в настройках.",
+    "install": [
+      "Скачайте архив с русификатором по ссылке на релиз.",
+      "Распакуйте архив в папку игры, рядом с Overboard!.exe.",
+      "Запустите игру. При первом запуске с русификатором автоматически включится русский язык."
+    ],
+    "boostyTags": [
+      "текст",
+      "бесплатный"
+    ],
+    "gameDescription": "Атлантика, 1935 год. До прибытия в Нью-Йорк восемь часов. Веронике нужно убедить пассажиров, что в исчезновении её мужа виноват кто-то другой.",
+    "compatible": "Steam, Windows",
+    "screenshots": [
+      "assets/catalog-verified/overboard/shot-1.webp",
+      "assets/catalog-verified/overboard/shot-2.webp",
+      "assets/catalog-verified/overboard/shot-3.webp",
+      "assets/catalog-verified/overboard/shot-4.webp"
+    ]
+  },
+  {
+    "id": "venba",
+    "title": "Venba",
+    "ru": "Венба",
+    "steam": "https://store.steampowered.com/app/1491670/",
+    "boosty": "https://boosty.to/rtlc/posts/ad8e0222-f200-4144-bc7d-40a039cce1f5",
+    "source": "https://boosty.to/rtlc/posts/ad8e0222-f200-4144-bc7d-40a039cce1f5",
+    "image": "assets/catalog-verified/venba/header.webp",
+    "type": "Текст и текстуры",
+    "status": "Вышел",
+    "access": "Бесплатный",
+    "categories": [],
+    "featured": true,
+    "date": "2026-12-14",
+    "genre": "Нарративная игра",
+    "summary": "Переведены диалоги, интерфейс, рецепты и текст на игровых изображениях.",
+    "install": [
+      "Скачайте архив с русификатором по ссылке на релиз.",
+      "Распакуйте архив в папку игры, рядом с Venba.exe.",
+      "Запустите игру."
+    ],
+    "boostyTags": [
+      "текст",
+      "текстуры",
+      "бесплатный"
+    ],
+    "gameDescription": "Тамильская семья переезжает в Канаду. Венба восстанавливает семейные рецепты и через кулинарию сохраняет связь с домом.",
+    "compatible": "Steam, Windows",
+    "screenshots": [
+      "assets/catalog-verified/venba/shot-1.webp",
+      "assets/catalog-verified/venba/shot-2.webp",
+      "assets/catalog-verified/venba/shot-3.webp",
+      "assets/catalog-verified/venba/shot-4.webp"
+    ]
+  },
+  {
     "id": "drug-lord-tycoon",
     "title": "Drug Lord Tycoon",
     "ru": null,

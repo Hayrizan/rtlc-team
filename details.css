@@ -46,3 +46,6 @@
 .detail-review figcaption a{color:#c6a9f6}
 .detail-hero.no-art{grid-template-columns:1fr;grid-template-areas:'lead';min-height:14rem}
 .detail-hero.no-art :is(.detail-cover,.detail-backdrop){display:none}
+
+.detail-facts .detail-components{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;padding:0;margin:0}
+.detail-facts .detail-components li{margin:0;padding:.12rem .52rem;border:1px solid #9876b463;border-radius:999px;background:#231b3c;color:#f0d7fa;font-size:.81rem;line-height:1.55}

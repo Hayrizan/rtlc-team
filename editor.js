@@ -3,9 +3,14 @@
   const KEY = 'rtlc.editor.v1';
   const DEFAULT_CATEGORIES = window.RTLC_RELEASES.categories;
   const $ = id => document.getElementById(id);
+  const localPreview = location.protocol === 'file:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+  if (localPreview) {
+    const link=document.createElement('a');
+    link.className='button primary'; link.href='./index.html?draft=1'; link.target='_blank'; link.rel='noopener noreferrer';
+    link.textContent='Открыть черновик ↗'; $('draft-preview').replaceWith(link);
+  }
   const sectionInfo = {
-    projects: ['Проекты', 'проект', 'title', 'Например, Endacopia'],
-    news: ['Новости', 'новость', 'title', 'Заголовок новости'],
+    projects: ['Русификаторы', 'релиз', 'title', 'Например, Endacopia'],
     team: ['Команда', 'участника', 'name', 'Имя или псевдоним'],
     categories: ['Категории', 'категорию', null, 'Название категории'],
   };
@@ -14,18 +19,22 @@
       ['Основное', [
         ['title', 'Название игры', 'required'], ['ru', 'Название на русском'],
         ['id', 'Идентификатор', 'id', 'Латинские буквы, цифры, дефис или подчёркивание. Нужен для ссылок.'],
-        ['genre', 'Жанр'], ['type', 'Тип проекта'], ['status', 'Статус', 'suggest', ['Вышел', 'В работе', 'Тестирование', 'Приостановлен']],
+        ['genre', 'Жанр'], ['type', 'Тип перевода'], ['status', 'Статус', 'suggest', ['Вышел', 'В работе', 'Тестирование', 'Приостановлен']],
         ['access', 'Доступ', 'suggest', ['Бесплатный', 'Бесплатный и эксклюзивный', 'Эксклюзивный']],
         ['date', 'Дата релиза', 'date'], ['gameDescription', 'Описание игры', 'text'], ['summary', 'О переводе', 'text'],
         ['featured', 'Показывать среди избранных', 'check'],
       ]],
       ['Версии и история', [
-        ['version', 'Версия перевода'], ['gameVersion', 'Версия игры'], ['compatible', 'Примечание о совместимости'],
+        ['version', 'Версия перевода'], ['updatedAt','Дата последнего обновления','date'],
+        ['gameBuild', 'Сборка игры'], ['compatibility','Платформа и совместимость'],
+        ['gameVersion', 'Версия игры (прежнее поле)'], ['compatible', 'Совместимость (прежнее поле)'],
         ['changelog', 'История изменений', 'list', 'Одна запись на строку. Например: v1.2 · Исправлены строки меню.'],
         ['notes', 'Примечания', 'text'],
       ]],
       ['Ссылки и изображения', [
         ['steam', 'Steam', 'url'], ['boosty', 'Boosty', 'url'], ['paidUrl', 'Ссылка на платную версию', 'url'],
+        ['installUrl', 'Инструкция по установке', 'url', 'Если не заполнено, откроется общая помощь по установке.'],
+        ['reportBugUrl', 'Куда сообщить об ошибке', 'url', 'Если не заполнено, откроется чат команды.'],
         ['download', 'Прямая ссылка на скачивание', 'url'], ['image', 'Обложка', 'url'], ['source', 'Источник сведений', 'url'],
         ['screenshots', 'Скриншоты', 'urls', 'Одна ссылка на строку.'],
       ]],
@@ -34,13 +43,9 @@
         ['tags', 'Теги', 'list', 'Один тег на строку.'], ['boostyTags', 'Теги выпуска на Boosty', 'list', 'Один тег на строку.'],
       ]],
     ],
-    news: [
-      ['Новость', [['title', 'Заголовок', 'required'], ['date', 'Дата', 'date'], ['text', 'Текст новости', 'text'],
-        ['url', 'Ссылка', 'url'], ['image', 'Изображение', 'url']]],
-    ],
     team: [
       ['Участник', [['name', 'Имя или псевдоним', 'required'], ['role', 'Роль'],
-        ['projects', 'Проекты', 'list', 'Одно название проекта на строку.'], ['avatar', 'Аватар', 'url'], ['url', 'Публичная ссылка', 'url']]],
+        ['projects', 'Работы участника', 'list', 'Одно название игры на строку.'], ['avatar', 'Аватар', 'url'], ['url', 'Публичная ссылка', 'url']]],
     ],
   };
   const specs = Object.fromEntries(Object.entries(labels).map(([k, groups]) => [k, groups.flatMap(x => x[1])]));
@@ -55,14 +60,8 @@
     const d = new Date(`${x}T00:00:00Z`);
     return Number.isFinite(+d) && x === d.toISOString().slice(0,10);
   };
-  const safeURL = value => {
-    if (/\s|[\x00-\x1f\x7f\\]/.test(value)) return false;
-    if (/^https?:\/\//i.test(value)) {
-      try { const u = new URL(value); return Boolean(u.hostname && !u.username && !u.password); }
-      catch { return false; }
-    }
-    return /^(?:\.{1,2}\/|\/(?!\/)|[\p{L}\p{N}_-][\p{L}\p{N}_.-]*\/|[\p{L}\p{N}_-][\p{L}\p{N}_.-]*\.[a-z0-9]+(?:[?#]|$)|[?#])/iu.test(value);
-  };
+  const releaseSchema = window.RTLC_RELEASE_SCHEMA;
+  const safeURL = value => Boolean(releaseSchema.resource(value));
   const textCopy = x => JSON.parse(JSON.stringify(x));
   const fail = msg => { throw new Error(msg); };
 
@@ -71,7 +70,7 @@
     if (!object(r)) fail(`${prefix}: нужен объект с полями.`);
     const cp = Object.create(null);
     const schema = area === 'projects'
-      ? [...specs.project, ['categories', 'Категории', 'list'], ['progress', 'Прогресс', 'progress'], ['reviews', 'Отзывы к переводу', 'reviews'], ['officialUrl', 'Страница игры', 'url']]
+      ? [...specs.project, ['categories', 'Категории', 'list'], ['progress', 'Прогресс', 'progress'], ['reviews', 'Отзывы к переводу', 'reviews'], ['officialUrl', 'Страница игры', 'url'], ['oldGamesUrl','Оригинальный перевод','url'], ['features','Состав локализации','features']]
       : specs[area];
     for (const [k, name, type] of schema) {
       if (!own(r,k)) continue;
@@ -85,6 +84,9 @@
           if (!stage.trim() || specialKeys.has(stage) || !Number.isInteger(value) || value < 0 || value > 100) invalid();
           cp[k][stage] = value;
         }
+      } else if (type === 'features') {
+        if (!releaseSchema.validFeatures(v)) invalid();
+        cp[k] = v.slice();
       } else if (type === 'reviews') {
         if (!Array.isArray(v) || v.length>4 || v.some(x=>!object(x) ||
           typeof x.name!=='string' || typeof x.text!=='string' || typeof x.url!=='string' || !safeURL(x.url))) invalid();
@@ -111,14 +113,14 @@
 
   function normalize(value) {
     if (Array.isArray(value)) value = {projects: value};
-    if (!object(value) || !Array.isArray(value.projects)) fail('Ожидается массив проектов или объект с полем projects.');
+    if (!object(value) || !Array.isArray(value.projects)) fail('Ожидается массив релизов или объект с полем projects.');
     const data = {};
-    for (const key of ['projects','news','team']) {
+    for (const key of ['projects','team']) {
       const area = own(value,key) ? value[key] : [];
       if (!Array.isArray(area)) fail(`Раздел «${sectionInfo[key][0]}» должен быть массивом.`);
       data[key] = area.map((r,i) => checkedRecord(r,key,i));
     }
-    if (new Set(data.projects.map(p => p.id.toLowerCase())).size !== data.projects.length) fail('Идентификаторы проектов повторяются.');
+    if (new Set(data.projects.map(p => p.id.toLowerCase())).size !== data.projects.length) fail('Идентификаторы релизов повторяются.');
     const categories = own(value,'categories') ? value.categories : DEFAULT_CATEGORIES;
     if (!Array.isArray(categories) || !categories.every(t => typeof t === 'string')) fail('Раздел «Категории» должен быть массивом названий.');
     data.categories = tidy([...categories, ...data.projects.flatMap(p => lines(p.categories))]);
@@ -139,7 +141,7 @@
     catalog = textCopy(source);
   }
 
-  let area = 'projects', current = null, dirty = false, controls, stageList, categoryBoxes = [];
+  let area = 'projects', current = null, dirty = false, controls, stageList, categoryBoxes = [], featureBoxes = [];
   const box = $('form');
   const make = (name, cls, value) => {
     const n = document.createElement(name);
@@ -187,7 +189,7 @@
     list.replaceChildren();
     catalog[area].forEach((value,i) => {
       const title = area === 'categories' ? value : value[sectionInfo[area][2]];
-      const sub = area === 'projects' ? (value.ru || value.status) : area === 'news' ? value.date : area === 'team' ? value.role : '';
+      const sub = area === 'projects' ? (value.ru || value.status) : area === 'team' ? value.role : '';
       if (filter && ![title, sub, value.id].some(x => String(x || '').toLocaleLowerCase('ru').includes(filter))) return;
       const li = make('li');
       const control = button(title,'record');
@@ -239,7 +241,7 @@
     return node;
   }
   function categoryEditor(record) {
-    const pack = group('Категории проекта');
+    const pack = group('Категории релиза');
     const grid = make('div','field-grid');
     const selected = lines(record.categories);
     categoryBoxes = catalog.categories.map(cat => {
@@ -249,6 +251,17 @@
       return {input:n,initial:n.checked};
     });
     pack.append(grid,make('p','hint','Создавайте и переименовывайте категории в разделе «Категории».'));
+  }
+  function featureEditor(record) {
+    const pack = group('Состав локализации'), grid = make('div','field-grid');
+    featureBoxes = releaseSchema.features.map(name => {
+      const label = make('label','check'), input = make('input');
+      input.type='checkbox'; input.value=name;
+      input.checked=Array.isArray(record.features) && record.features.includes(name);
+      label.append(input,document.createTextNode(name)); grid.append(label);
+      return {input,initial:input.checked};
+    });
+    pack.append(grid,make('p','hint','Отмечайте только подтверждённые компоненты. Если ничего не выбрано, карточка использует прежнее поле «Тип перевода».'));
   }
   let stageCounter = 0;
   function addStage(name = '', value = '') {
@@ -288,7 +301,7 @@
     $('splash').hidden = i !== null;
     const record = i === -1 || i === null ? {} : catalog[area][i];
     const title = i === null ? sectionInfo[area][0] : i === -1 ? {
-      projects:'Новый проект', news:'Новая новость', team:'Новый участник', categories:'Новая категория',
+      projects:'Новый релиз', team:'Новый участник', categories:'Новая категория',
     }[area] : area === 'categories' ? record : record[sectionInfo[area][2]];
     const heading = $('detail-heading');
     heading.textContent = title;
@@ -298,14 +311,14 @@
     if (area === 'categories') {
       const pack = group('Название');
       field(pack,['name','Категория','required'],{name:typeof record === 'string' ? record : ''});
-      pack.append(make('p','hint','Переименование также обновит категорию у связанных проектов.'));
+      pack.append(make('p','hint','Переименование также обновит категорию у связанных релизов.'));
     } else {
       for (const [title, fields] of labels[area === 'projects' ? 'project' : area]) {
         const pack = group(title), grid = make('div','field-grid');
         fields.forEach(spec => field(grid,spec,record));
         pack.append(grid);
       }
-      if (area === 'projects') { categoryEditor(record); progressEditor(record); }
+      if (area === 'projects') { categoryEditor(record); featureEditor(record); progressEditor(record); }
     }
     const actions = make('div','form-actions');
     const save = button('Сохранить в черновик','primary'); save.type = 'submit';
@@ -344,6 +357,11 @@
       }
     }
     if (area === 'projects') {
+      if (featureBoxes.some(x=>x.input.checked!==x.initial)) {
+        const selected = featureBoxes.filter(x=>x.input.checked).map(x=>x.input.value);
+        if (selected.length) next.features=selected;
+        else delete next.features;
+      }
       if (categoryBoxes.some(x => x.input.checked !== x.initial)) {
         next.categories = categoryBoxes.filter(x => x.input.checked).map(x => x.input.value);
       }
@@ -375,7 +393,7 @@
     }
   }
   function deleteRecord() {
-    const warning = area === 'categories' ? 'Удалить эту категорию и снять её со всех проектов?' : 'Удалить запись из локального черновика?';
+    const warning = area === 'categories' ? 'Удалить эту категорию и снять её со всех релизов?' : 'Удалить запись из локального черновика?';
     if (!window.confirm(warning)) return;
     const draft = textCopy(catalog);
     const [old] = draft[area].splice(current,1);

@@ -33,6 +33,11 @@ window.RTLC_CATALOG = [
       "assets/catalog-verified/homebody/shot-2.webp",
       "assets/catalog-verified/homebody/shot-3.webp",
       "assets/catalog-verified/homebody/shot-4.webp"
+    ],
+    "features": [
+      "Текст",
+      "Текстуры",
+      "Шрифты"
     ]
   },
   {
@@ -67,7 +72,15 @@ window.RTLC_CATALOG = [
       "assets/catalog-verified/overboard/shot-2.webp",
       "assets/catalog-verified/overboard/shot-3.webp",
       "assets/catalog-verified/overboard/shot-4.webp"
-    ]
+    ],
+    "features": [
+      "Текст",
+      "Шрифты"
+    ],
+    "version": "0.2.12",
+    "gameBuild": "1.4.2",
+    "compatibility": "Steam, Windows x64",
+    "installUrl": "https://github.com/Hayrizan/RTLC.Overboard.RussianTranslate/releases/tag/v0.2.12"
   },
   {
     "id": "venba",
@@ -102,7 +115,13 @@ window.RTLC_CATALOG = [
       "assets/catalog-verified/venba/shot-2.webp",
       "assets/catalog-verified/venba/shot-3.webp",
       "assets/catalog-verified/venba/shot-4.webp"
-    ]
+    ],
+    "features": [
+      "Текст",
+      "Текстуры"
+    ],
+    "version": "1.7.5 r6",
+    "installUrl": "https://github.com/Hayrizan/RLTC.Venba.RussianTranslate/releases/tag/v1.7.5-r6"
   },
   {
     "id": "drug-lord-tycoon",
@@ -130,7 +149,11 @@ window.RTLC_CATALOG = [
       "текстуры",
       "бесплатный"
     ],
-    "gameDescription": "Симулятор криминального бизнеса. Вы начинаете в крошечном гараже, нанимаете людей и пытаетесь выстроить свою империю, пока вам мешают полиция и конкуренты."
+    "gameDescription": "Симулятор криминального бизнеса. Вы начинаете в крошечном гараже, нанимаете людей и пытаетесь выстроить свою империю, пока вам мешают полиция и конкуренты.",
+    "features": [
+      "Текст",
+      "Текстуры"
+    ]
   },
   {
     "id": "the-message-from-deep-space",
@@ -139,7 +162,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/4080030/",
     "boosty": "https://boosty.to/rtlc/posts/3e96b0d1-d2a0-42b9-9c0c-ddeb055ba2a1",
     "source": "https://boosty.to/rtlc/posts/3e96b0d1-d2a0-42b9-9c0c-ddeb055ba2a1",
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4080030/1009cc487d6f946ea6bf4ffb84e160c38f9fbf16/header.jpg?t=1782748782",
+    "image": "assets/catalog-covers/the-message-from-deep-space.webp",
     "type": "Текст и графика",
     "status": "Вышел",
     "access": "Бесплатный",
@@ -164,7 +187,11 @@ window.RTLC_CATALOG = [
       "текстуры",
       "бесплатный"
     ],
-    "gameDescription": "В 1973 году на Землю падает метеорит, передающий радиосигналы. Вместе с командой учёных вы расшифровываете чужой язык, составляете словарь и отправляете ответы через ретрокомпьютер."
+    "gameDescription": "В 1973 году на Землю падает метеорит, передающий радиосигналы. Вместе с командой учёных вы расшифровываете чужой язык, составляете словарь и отправляете ответы через ретрокомпьютер.",
+    "features": [
+      "Текст",
+      "Текстуры"
+    ]
   },
   {
     "id": "ultima-underworld",
@@ -173,7 +200,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/3067580/",
     "boosty": "https://boosty.to/rtlc/posts/a4c1d21d-a355-437d-b05f-cb53d3b57878",
     "source": "https://boosty.to/rtlc/posts/a4c1d21d-a355-437d-b05f-cb53d3b57878",
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3067580/a9a3c0fdcb4f84d37f808e012905bedeea671984/header.jpg?t=1793989462",
+    "image": "assets/catalog-covers/ultima-underworld.webp",
     "type": "Русификатор",
     "status": "Вышел",
     "access": "Бесплатный",
@@ -207,7 +234,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/3067590/",
     "boosty": "https://boosty.to/rtlc/posts/a250cac5-1086-4dc8-92c3-71490ae121ce",
     "source": "https://boosty.to/rtlc/posts/a250cac5-1086-4dc8-92c3-71490ae121ce",
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3067590/a7b9e9fa83d4dafe17553d75aca623366d4334f2/header.jpg?t=1793989507",
+    "image": "assets/catalog-covers/ultima-underworld-ii.webp",
     "type": "Русификатор",
     "status": "Вышел",
     "access": "Бесплатный",
@@ -248,7 +275,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/4629600/",
     "boosty": "https://boosty.to/rtlc/posts/00685419-4633-4fd8-b33e-a685502119a2",
     "paidUrl": null,
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4629600/510618483a8e71eaa44c75cd73b3feea21cee739/header.jpg?t=1788382410",
+    "image": "assets/catalog-covers/potential-man.webp",
     "categories": [],
     "tags": [
       "Текст",
@@ -256,13 +283,17 @@ window.RTLC_CATALOG = [
     ],
     "notes": null,
     "compatible": null,
-    "source": "https://github.com/Hayrizan/rtlc-team/blob/main/js/projects.js",
+    "source": "https://github.com/Hayrizan/rtlc-team/blob/6f60c67221213dfd0a84c966e425be11dc7c9a9f/js/projects.js",
     "boostyTags": [
       "текст",
       "текстуры",
       "бесплатный"
     ],
-    "gameDescription": "Комедийная ролевая история об обычном жёлуде. Её мир нарисован вручную, а музыка напоминает классические японские RPG."
+    "gameDescription": "Комедийная ролевая история об обычном жёлуде. Её мир нарисован вручную, а музыка напоминает классические японские RPG.",
+    "features": [
+      "Текст",
+      "Текстуры"
+    ]
   },
   {
     "id": "sheepy",
@@ -278,19 +309,22 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/1568400/",
     "boosty": "https://boosty.to/rtlc/posts/9bd461c9-0169-46a6-ad8e-da0f8dec8727",
     "paidUrl": null,
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1568400/header.jpg?t=1790792963",
+    "image": "assets/catalog-covers/sheepy.webp",
     "categories": [],
     "tags": [
       "Текст"
     ],
     "notes": null,
     "compatible": null,
-    "source": "https://github.com/Hayrizan/rtlc-team/blob/main/js/projects.js",
+    "source": "https://github.com/Hayrizan/rtlc-team/blob/6f60c67221213dfd0a84c966e425be11dc7c9a9f/js/projects.js",
     "boostyTags": [
       "текст",
       "бесплатный"
     ],
-    "gameDescription": "Ожившая плюшевая овечка исследует заброшенный мир. Это короткий атмосферный платформер с оригинальным саундтреком."
+    "gameDescription": "Ожившая плюшевая овечка исследует заброшенный мир. Это короткий атмосферный платформер с оригинальным саундтреком.",
+    "features": [
+      "Текст"
+    ]
   },
   {
     "id": "the-werecleaner",
@@ -306,7 +340,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/2795000/",
     "boosty": "https://boosty.to/rtlc/posts/97e221ea-d478-4506-8b65-d72489bbc4b0",
     "paidUrl": null,
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2795000/header.jpg?t=1743640867",
+    "image": "assets/catalog-covers/the-werecleaner.webp",
     "categories": [],
     "tags": [
       "Текст",
@@ -314,13 +348,17 @@ window.RTLC_CATALOG = [
     ],
     "notes": null,
     "compatible": null,
-    "source": "https://github.com/Hayrizan/rtlc-team/blob/main/js/projects.js",
+    "source": "https://github.com/Hayrizan/rtlc-team/blob/6f60c67221213dfd0a84c966e425be11dc7c9a9f/js/projects.js",
     "boostyTags": [
       "текст",
       "текстуры",
       "бесплатный"
     ],
-    "gameDescription": "Кайл работает уборщиком в офисе и по ночам превращается в оборотня. Вы отмываете помещения, обходите коллег и стараетесь не добавить себе работы."
+    "gameDescription": "Кайл работает уборщиком в офисе и по ночам превращается в оборотня. Вы отмываете помещения, обходите коллег и стараетесь не добавить себе работы.",
+    "features": [
+      "Текст",
+      "Текстуры"
+    ]
   },
   {
     "id": "moral-dilemma",
@@ -336,7 +374,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/3364880/Moral_Dilemma_The_Interview/",
     "boosty": "https://boosty.to/rtlc/posts/2a8ab5a3-435d-482f-ba90-cfb8b6b6931a?share=post_link",
     "paidUrl": null,
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3364880/header.jpg?t=1738341880",
+    "image": "assets/catalog-covers/moral-dilemma.webp",
     "categories": [],
     "tags": [
       "Текст",
@@ -344,8 +382,12 @@ window.RTLC_CATALOG = [
     ],
     "notes": null,
     "compatible": null,
-    "source": "https://github.com/Hayrizan/rtlc-team/blob/main/js/projects.js",
-    "gameDescription": "Вы пришли на собеседование на должность судьи по моральным дилеммам. Офис с говорящим принтером и коридором, который меняется на ходу, быстро превращает разговор в абсурдное испытание."
+    "source": "https://github.com/Hayrizan/rtlc-team/blob/6f60c67221213dfd0a84c966e425be11dc7c9a9f/js/projects.js",
+    "gameDescription": "Вы пришли на собеседование на должность судьи по моральным дилеммам. Офис с говорящим принтером и коридором, который меняется на ходу, быстро превращает разговор в абсурдное испытание.",
+    "features": [
+      "Текст",
+      "Текстуры"
+    ]
   },
   {
     "id": "endacopia",
@@ -361,7 +403,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/2684630/Endacopia/",
     "boosty": "https://boosty.to/rtlc/posts/4f830588-5028-4b2c-9c79-0e8b8b6edca0?share=post_link",
     "paidUrl": null,
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2684630/8b5af90a03ce4cc33653c50a998387e3e9082103/header.jpg?t=1786381683",
+    "image": "assets/catalog-covers/endacopia.webp",
     "categories": [],
     "tags": [
       "Текст",
@@ -370,7 +412,7 @@ window.RTLC_CATALOG = [
     ],
     "notes": null,
     "compatible": null,
-    "source": "https://github.com/Hayrizan/rtlc-team/blob/main/js/projects.js",
+    "source": "https://github.com/Hayrizan/rtlc-team/blob/6f60c67221213dfd0a84c966e425be11dc7c9a9f/js/projects.js",
     "reviews": [
       {
         "name": "Lexuvorne",
@@ -383,7 +425,11 @@ window.RTLC_CATALOG = [
         "url": "https://boosty.to/rtlc/posts/4f830588-5028-4b2c-9c79-0e8b8b6edca0?comment=12482634"
       }
     ],
-    "gameDescription": "Меллоу пытается выбраться из странного дома. В сюрреалистическом приключении нужно исследовать комнаты, разгадывать головоломки и встречаться с опасными обитателями."
+    "gameDescription": "Меллоу пытается выбраться из странного дома. В сюрреалистическом приключении нужно исследовать комнаты, разгадывать головоломки и встречаться с опасными обитателями.",
+    "features": [
+      "Текст",
+      "Текстуры"
+    ]
   },
   {
     "id": "schedule-i",
@@ -399,7 +445,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/3164500/Schedule_I/",
     "boosty": "https://boosty.to/rtlc/posts/13a9a725-025c-4225-9857-2fd4d037b5d2?share=post_link",
     "paidUrl": "https://boosty.to/rtlc/posts/5160832c-2e38-48b3-9fb6-70aa308f3b80?share=post_link",
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3164500/header.jpg?t=1785744977",
+    "image": "assets/catalog-covers/schedule-i.webp",
     "categories": [],
     "tags": [
       "Текст"
@@ -407,7 +453,10 @@ window.RTLC_CATALOG = [
     "notes": "В публикации есть основная версия, вариант Mono и вариант BepInEx. Совместимость с более свежими сборками игры нужно уточнять отдельно.",
     "compatible": null,
     "source": "https://boosty.to/rtlc/posts/13a9a725-025c-4225-9857-2fd4d037b5d2?share=post_link",
-    "gameDescription": "В Хайленд-Пойнте вы строите подпольный бизнес с нуля. Игра сочетает управление производством и сотрудниками с открытым городом, полицией и конкурирующими группировками."
+    "gameDescription": "В Хайленд-Пойнте вы строите подпольный бизнес с нуля. Игра сочетает управление производством и сотрудниками с открытым городом, полицией и конкурирующими группировками.",
+    "features": [
+      "Текст"
+    ]
   },
   {
     "id": "playing-kafka",
@@ -423,15 +472,18 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/2911850/Playing_Kafka/",
     "boosty": "https://boosty.to/rtlc/posts/41364c08-9d2f-49b0-95b3-85c455f77427?share=post_link",
     "paidUrl": null,
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2911850/header.jpg?t=1734535695",
+    "image": "assets/catalog-covers/playing-kafka.webp",
     "categories": [],
     "tags": [
       "Текст"
     ],
     "notes": null,
     "compatible": null,
-    "source": "https://github.com/Hayrizan/rtlc-team/blob/main/js/projects.js",
-    "gameDescription": "Интерактивная адаптация трёх произведений Франца Кафки. Суд, странная служба и отношения с отцом складываются в историю о жизни по непонятным правилам."
+    "source": "https://github.com/Hayrizan/rtlc-team/blob/6f60c67221213dfd0a84c966e425be11dc7c9a9f/js/projects.js",
+    "gameDescription": "Интерактивная адаптация трёх произведений Франца Кафки. Суд, странная служба и отношения с отцом складываются в историю о жизни по непонятным правилам.",
+    "features": [
+      "Текст"
+    ]
   },
   {
     "id": "lethal-company",
@@ -447,16 +499,19 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/1966720/",
     "boosty": "https://boosty.to/rtlc/posts/edcabda6-1398-4cd3-8376-a4a6d4040c0e?share=post_link",
     "paidUrl": "https://boosty.to/rtlc/posts/edcabda6-1398-4cd3-8376-a4a6d4040c0e?share=post_link",
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1966720/header.jpg?t=1775380053",
+    "image": "assets/catalog-covers/lethal-company.webp",
     "categories": [],
     "tags": [
       "Текст"
     ],
     "notes": "Бесплатная версия доступна на Thunderstore; расширенный выпуск опубликован на Boosty.",
     "compatible": null,
-    "source": "https://github.com/Hayrizan/rtlc-team/blob/main/js/projects.js",
+    "source": "https://github.com/Hayrizan/rtlc-team/blob/6f60c67221213dfd0a84c966e425be11dc7c9a9f/js/projects.js",
     "download": "https://thunderstore.io/c/lethal-company/p/Hayrizan/RTLC_Russian_Translation/",
-    "gameDescription": "Вы с командой собираете металлолом на заброшенных лунах. Чтобы выполнить квоту Компании, нужно вывезти добычу и не потеряться среди ловушек и чудовищ."
+    "gameDescription": "Вы с командой собираете металлолом на заброшенных лунах. Чтобы выполнить квоту Компании, нужно вывезти добычу и не потеряться среди ловушек и чудовищ.",
+    "features": [
+      "Текст"
+    ]
   },
   {
     "id": "repo",
@@ -472,7 +527,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/3241660/",
     "boosty": "https://boosty.to/rtlc/posts/a20812fa-e520-41a5-be1b-b1563f92882b?share=post_link",
     "paidUrl": "https://boosty.to/rtlc/posts/eac13cab-001c-4a26-aea0-68cf9b422c72?share=post_link",
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3241660/header.jpg",
+    "image": "assets/catalog-covers/repo.webp",
     "categories": [],
     "tags": [
       "Текст",
@@ -481,7 +536,7 @@ window.RTLC_CATALOG = [
     ],
     "notes": "Бесплатная версия переводит текст. Эксклюзивная версия включает текстуры, синтез речи и дополнительные реплики. Условия доступа — в публикации полной версии.",
     "compatible": "v0.3.1 и новее — по данным автора бесплатной версии",
-    "source": "https://github.com/Hayrizan/rtlc-team/blob/main/js/projects.js",
+    "source": "https://github.com/Hayrizan/rtlc-team/blob/6f60c67221213dfd0a84c966e425be11dc7c9a9f/js/projects.js",
     "reviews": [
       {
         "name": "pashashine",
@@ -489,7 +544,11 @@ window.RTLC_CATALOG = [
         "url": "https://boosty.to/rtlc/posts/a20812fa-e520-41a5-be1b-b1563f92882b?comment=11440557"
       }
     ],
-    "gameDescription": "Кооперативный хоррор, в котором до шести участников выносят хрупкие ценности из опасных мест. Не разбить добычу помогает координация, а переговоры слышны только вблизи."
+    "gameDescription": "Кооперативный хоррор, в котором до шести участников выносят хрупкие ценности из опасных мест. Не разбить добычу помогает координация, а переговоры слышны только вблизи.",
+    "features": [
+      "Текст",
+      "Текстуры"
+    ]
   },
   {
     "id": "gamble-with-your-friends",
@@ -505,15 +564,18 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/3892270/",
     "boosty": "https://boosty.to/rtlc/posts/0ffa44b3-1694-4bfd-9b79-1b7d909b4a7b?share=post_link",
     "paidUrl": null,
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3892270/395e6d7972474333a698b26f8aa5597bf38109a1/header.jpg?t=1796344853",
+    "image": "assets/catalog-covers/gamble-with-your-friends.webp",
     "categories": [],
     "tags": [
       "Текст"
     ],
     "notes": null,
     "compatible": null,
-    "source": "https://github.com/Hayrizan/rtlc-team/blob/main/js/projects.js",
-    "gameDescription": "Кооперативная игра для компании до шести человек. У команды один счёт и один большой долг: авантюра одного игрока может оставить остальных без денег."
+    "source": "https://github.com/Hayrizan/rtlc-team/blob/6f60c67221213dfd0a84c966e425be11dc7c9a9f/js/projects.js",
+    "gameDescription": "Кооперативная игра для компании до шести человек. У команды один счёт и один большой долг: авантюра одного игрока может оставить остальных без денег.",
+    "features": [
+      "Текст"
+    ]
   },
   {
     "id": "am-i-nima-demo",
@@ -526,10 +588,10 @@ window.RTLC_CATALOG = [
     "access": "Бесплатный",
     "version": null,
     "date": null,
-    "steam": "https://store.steampowered.com/app/3317110/",
+    "steam": null,
     "boosty": "https://boosty.to/rtlc/posts/864f35ea-d27d-4c02-8710-c7d3f8c0fb74?share=post_link",
     "paidUrl": null,
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3317110/ec4c212665296bd88ee2cb506455d6b1ceeb2c30/header.jpg?t=1781653382",
+    "image": "assets/catalog-covers/am-i-nima-demo.webp",
     "categories": [],
     "tags": [
       "Текст",
@@ -537,8 +599,12 @@ window.RTLC_CATALOG = [
     ],
     "notes": null,
     "compatible": null,
-    "source": "https://github.com/Hayrizan/rtlc-team/blob/main/js/projects.js",
-    "gameDescription": "Демоверсия психологического хоррора. Нима не помнит себя, а мать держит её в подвале. Вы собираете слова и ищете ответы, которые помогут выбраться."
+    "source": "https://github.com/Hayrizan/rtlc-team/blob/6f60c67221213dfd0a84c966e425be11dc7c9a9f/js/projects.js",
+    "gameDescription": "Демоверсия психологического хоррора. Нима не помнит себя, а мать держит её в подвале. Вы собираете слова и ищете ответы, которые помогут выбраться.",
+    "features": [
+      "Текст",
+      "Текстуры"
+    ]
   },
   {
     "id": "control-not-coming-back",
@@ -554,7 +620,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/4515660/",
     "boosty": "https://boosty.to/rtlc/posts/4f9ca6b3-b807-424b-8c76-1c828a4d8cb2?share=post_link",
     "paidUrl": null,
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4515660/4e7f6f7276749c6f97cf7a31bf9b0fa8254b6c8f/header.jpg?t=1790087405",
+    "image": "assets/catalog-covers/control-not-coming-back.webp",
     "categories": [],
     "tags": [
       "Текст",
@@ -563,8 +629,12 @@ window.RTLC_CATALOG = [
     ],
     "notes": null,
     "compatible": null,
-    "source": "https://github.com/Hayrizan/rtlc-team/blob/main/js/projects.js",
-    "gameDescription": "Короткая история о космонавте, который дрейфует в пустоте и пытается найти повод двигаться дальше. Монтаж сцен подстроен под музыку."
+    "source": "https://github.com/Hayrizan/rtlc-team/blob/6f60c67221213dfd0a84c966e425be11dc7c9a9f/js/projects.js",
+    "gameDescription": "Короткая история о космонавте, который дрейфует в пустоте и пытается найти повод двигаться дальше. Монтаж сцен подстроен под музыку.",
+    "features": [
+      "Текст",
+      "Текстуры"
+    ]
   },
   {
     "id": "smile-more",
@@ -580,7 +650,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/4467540/",
     "boosty": "https://boosty.to/rtlc/posts/0147d006-764b-44bf-97c2-f88d27406958?share=post_link",
     "paidUrl": null,
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4467540/5f8bd266bde598c3563a78565bea370cbc9b8e35/header.jpg?t=1775707357",
+    "image": "assets/catalog-covers/smile-more.webp",
     "categories": [],
     "tags": [
       "Текст",
@@ -588,8 +658,12 @@ window.RTLC_CATALOG = [
     ],
     "notes": null,
     "compatible": null,
-    "source": "https://github.com/Hayrizan/rtlc-team/blob/main/js/projects.js",
-    "gameDescription": "Короткий медицинский хоррор с несколькими концовками. Вы работаете в учреждении, где у слова «счастье» очень тревожное значение."
+    "source": "https://github.com/Hayrizan/rtlc-team/blob/6f60c67221213dfd0a84c966e425be11dc7c9a9f/js/projects.js",
+    "gameDescription": "Короткий медицинский хоррор с несколькими концовками. Вы работаете в учреждении, где у слова «счастье» очень тревожное значение.",
+    "features": [
+      "Текст",
+      "Текстуры"
+    ]
   },
   {
     "id": "finding-frankie",
@@ -605,15 +679,18 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/2597970/",
     "boosty": "https://boosty.to/rtlc/posts/e486ee7b-2ab2-41f1-9a1e-8b09229472cc?share=post_link",
     "paidUrl": null,
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2597970/header.jpg?t=1731527788",
+    "image": "assets/catalog-covers/finding-frankie.webp",
     "categories": [],
     "tags": [
       "Озвучка"
     ],
     "notes": null,
     "compatible": null,
-    "source": "https://github.com/Hayrizan/rtlc-team/blob/main/js/projects.js",
-    "gameDescription": "Паркур-шоу с Фрэнки оказывается смертельно опасным. Чтобы выжить, нужно преодолевать полосы препятствий и скрываться от персонажей шоу."
+    "source": "https://github.com/Hayrizan/rtlc-team/blob/6f60c67221213dfd0a84c966e425be11dc7c9a9f/js/projects.js",
+    "gameDescription": "Паркур-шоу с Фрэнки оказывается смертельно опасным. Чтобы выжить, нужно преодолевать полосы препятствий и скрываться от персонажей шоу.",
+    "features": [
+      "Нейроозвучка"
+    ]
   },
   {
     "id": "subliminal",
@@ -629,14 +706,14 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/2300840/",
     "boosty": "https://boosty.to/rtlc/posts/eb3a84ec-78a6-4a34-af8f-499e6b0b1ba2?share=post_link",
     "paidUrl": null,
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2300840/4f7d3661f0520364fb585daf134db08b5311385d/header.jpg?t=1781229378",
+    "image": "assets/catalog-covers/subliminal.webp",
     "categories": [],
     "tags": [
       "Озвучка"
     ],
     "notes": null,
     "compatible": null,
-    "source": "https://github.com/Hayrizan/rtlc-team/blob/main/js/projects.js",
+    "source": "https://github.com/Hayrizan/rtlc-team/blob/6f60c67221213dfd0a84c966e425be11dc7c9a9f/js/projects.js",
     "gameDescription": "Хоррор с головоломками в тревожно знакомых пространствах. Вы переносите источники света и меняете перспективу, чтобы открывать новые пути."
   },
   {
@@ -653,15 +730,18 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/731040/",
     "boosty": "https://boosty.to/rtlc/posts/77872abd-2d45-48e1-8c9c-af602981eca3?share=post_link",
     "paidUrl": null,
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/731040/header.jpg?t=1796731268",
+    "image": "assets/catalog-covers/the-invincible.webp",
     "categories": [],
     "tags": [
       "Озвучка"
     ],
     "notes": null,
     "compatible": null,
-    "source": "https://github.com/Hayrizan/rtlc-team/blob/main/js/projects.js",
-    "gameDescription": "Астробиолог Ясна ищет пропавший экипаж на Регисе III. Это ретрофутуристическое приключение по мотивам Станислава Лема, где решения меняют исход экспедиции."
+    "source": "https://github.com/Hayrizan/rtlc-team/blob/6f60c67221213dfd0a84c966e425be11dc7c9a9f/js/projects.js",
+    "gameDescription": "Астробиолог Ясна ищет пропавший экипаж на Регисе III. Это ретрофутуристическое приключение по мотивам Станислава Лема, где решения меняют исход экспедиции.",
+    "features": [
+      "Нейроозвучка"
+    ]
   },
   {
     "id": "darwins-paradox",
@@ -677,15 +757,18 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/2989180/",
     "boosty": "https://boosty.to/rtlc/posts/4da4904e-a367-4690-bcb6-2238e7830b82?share=post_link",
     "paidUrl": null,
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2989180/header.jpg?t=1775773471",
+    "image": "assets/catalog-covers/darwins-paradox.webp",
     "categories": [],
     "tags": [
       "Текст"
     ],
     "notes": null,
     "compatible": null,
-    "source": "https://github.com/Hayrizan/rtlc-team/blob/main/js/projects.js",
-    "gameDescription": "Осьминога Дарвина вырывают из океана и запирают на таинственном заводе. Плавание и маскировка помогают ему обойти ловушки и найти выход."
+    "source": "https://github.com/Hayrizan/rtlc-team/blob/6f60c67221213dfd0a84c966e425be11dc7c9a9f/js/projects.js",
+    "gameDescription": "Осьминога Дарвина вырывают из океана и запирают на таинственном заводе. Плавание и маскировка помогают ему обойти ловушки и найти выход.",
+    "features": [
+      "Текст"
+    ]
   },
   {
     "id": "burglin-gnomes",
@@ -701,15 +784,18 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/3844970/",
     "boosty": "https://boosty.to/rtlc/posts/6e0e3dfa-a069-4e9f-a993-c0e0894a2114?share=post_link",
     "paidUrl": null,
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3844970/d6127e4eabda23e1d1c727a1875e6b6cb0e634ae/header.jpg?t=1796336935",
+    "image": "assets/catalog-covers/burglin-gnomes.webp",
     "categories": [],
     "tags": [
       "Текст"
     ],
     "notes": null,
     "compatible": null,
-    "source": "https://github.com/Hayrizan/rtlc-team/blob/main/js/projects.js",
-    "gameDescription": "Кооперативная комедия, в которой вы играете за крошечных гномов и устраиваете хаос в человеческих домах."
+    "source": "https://github.com/Hayrizan/rtlc-team/blob/6f60c67221213dfd0a84c966e425be11dc7c9a9f/js/projects.js",
+    "gameDescription": "Кооперативная комедия, в которой вы играете за крошечных гномов и устраиваете хаос в человеческих домах.",
+    "features": [
+      "Текст"
+    ]
   },
   {
     "id": "toejam-earl",
@@ -725,7 +811,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/516110/",
     "boosty": "https://boosty.to/rtlc/posts/cd25b99f-340a-41a1-ab3d-9933846cdcca?share=post_link",
     "paidUrl": null,
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/516110/header.jpg?t=1665656956",
+    "image": "assets/catalog-covers/toejam-earl.webp",
     "categories": [],
     "tags": [
       "Текст",
@@ -733,8 +819,12 @@ window.RTLC_CATALOG = [
     ],
     "notes": null,
     "compatible": null,
-    "source": "https://github.com/Hayrizan/rtlc-team/blob/main/js/projects.js",
-    "gameDescription": "Два инопланетянина с Фанкотрона ищут на Земле детали своего корабля. Мир меняется от забега к забегу, а исследовать его можно вместе с друзьями."
+    "source": "https://github.com/Hayrizan/rtlc-team/blob/6f60c67221213dfd0a84c966e425be11dc7c9a9f/js/projects.js",
+    "gameDescription": "Два инопланетянина с Фанкотрона ищут на Земле детали своего корабля. Мир меняется от забега к забегу, а исследовать его можно вместе с друзьями.",
+    "features": [
+      "Текст",
+      "Текстуры"
+    ]
   },
   {
     "id": "deadline-escape",
@@ -750,15 +840,18 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/3872000/",
     "boosty": "https://boosty.to/rtlc/posts/601ddd18-9ca4-48f2-95b8-d1b37b4a8afd?share=post_link",
     "paidUrl": null,
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3872000/3de8234a18e909702613640c6f1dc87c0a11977b/header.jpg?t=1773676720",
+    "image": "assets/catalog-covers/deadline-escape.webp",
     "categories": [],
     "tags": [
       "Текст"
     ],
     "notes": null,
     "compatible": null,
-    "source": "https://github.com/Hayrizan/rtlc-team/blob/main/js/projects.js",
-    "gameDescription": "Низкополигональный шутер с вылазками за добычей в постапокалиптическом мире. Важно не только найти припасы, но и выйти с ними."
+    "source": "https://github.com/Hayrizan/rtlc-team/blob/6f60c67221213dfd0a84c966e425be11dc7c9a9f/js/projects.js",
+    "gameDescription": "Низкополигональный шутер с вылазками за добычей в постапокалиптическом мире. Важно не только найти припасы, но и выйти с ними.",
+    "features": [
+      "Текст"
+    ]
   },
   {
     "id": "vigil",
@@ -774,15 +867,18 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/3817090/",
     "boosty": "https://boosty.to/rtlc/posts/56978931-3a28-43d0-b626-83dc1af2101d?share=post_link",
     "paidUrl": null,
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3817090/d4398e8d2199777df46d60e4bf7b2ac7c19a0c62/header.jpg?t=1755251991",
+    "image": "assets/catalog-covers/vigil.webp",
     "categories": [],
     "tags": [
       "Текст"
     ],
     "notes": null,
     "compatible": null,
-    "source": "https://github.com/Hayrizan/rtlc-team/blob/main/js/projects.js",
-    "gameDescription": "Короткий хоррор о ночной смене в подземном комплексе. Пока вы выносите коробки, рядом бродит автоматон, который движется вне поля зрения. Игра может считывать моргание с веб-камеры."
+    "source": "https://github.com/Hayrizan/rtlc-team/blob/6f60c67221213dfd0a84c966e425be11dc7c9a9f/js/projects.js",
+    "gameDescription": "Короткий хоррор о ночной смене в подземном комплексе. Пока вы выносите коробки, рядом бродит автоматон, который движется вне поля зрения. Игра может считывать моргание с веб-камеры.",
+    "features": [
+      "Текст"
+    ]
   },
   {
     "id": "krypta-fm",
@@ -798,15 +894,18 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/2973390/",
     "boosty": "https://boosty.to/rtlc/posts/781c31b0-a7ed-4237-bde2-16ea6297d3a4?share=post_link",
     "paidUrl": null,
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2973390/header.jpg?t=1721408420",
+    "image": "assets/catalog-covers/krypta-fm.webp",
     "categories": [],
     "tags": [
       "Текст"
     ],
     "notes": null,
     "compatible": null,
-    "source": "https://github.com/Hayrizan/rtlc-team/blob/main/js/projects.js",
-    "gameDescription": "В польской деревне Гоздары ходят слухи о неизвестном существе. Вы ищете следы и слушаете местное радио, в передачах которого спрятаны улики."
+    "source": "https://github.com/Hayrizan/rtlc-team/blob/6f60c67221213dfd0a84c966e425be11dc7c9a9f/js/projects.js",
+    "gameDescription": "В польской деревне Гоздары ходят слухи о неизвестном существе. Вы ищете следы и слушаете местное радио, в передачах которого спрятаны улики.",
+    "features": [
+      "Текст"
+    ]
   },
   {
     "id": "welcome-dark-place",
@@ -822,15 +921,18 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/1135700/",
     "boosty": "https://boosty.to/rtlc/posts/72f67775-19e5-4be5-a900-cd71a223a804?share=post_link",
     "paidUrl": null,
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1135700/header.jpg?t=1762199518",
+    "image": "assets/catalog-covers/welcome-dark-place.webp",
     "categories": [],
     "tags": [
       "Текст"
     ],
     "notes": null,
     "compatible": null,
-    "source": "https://github.com/Hayrizan/rtlc-team/blob/main/js/projects.js",
-    "gameDescription": "Текстовый хоррор, в котором звук и обрывочные подсказки помогают ориентироваться в странном мире. Правила этого места приходится собирать по крупицам."
+    "source": "https://github.com/Hayrizan/rtlc-team/blob/6f60c67221213dfd0a84c966e425be11dc7c9a9f/js/projects.js",
+    "gameDescription": "Текстовый хоррор, в котором звук и обрывочные подсказки помогают ориентироваться в странном мире. Правила этого места приходится собирать по крупицам.",
+    "features": [
+      "Текст"
+    ]
   },
   {
     "id": "ratatan",
@@ -846,15 +948,18 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/2949320/",
     "boosty": "https://boosty.to/rtlc/posts/ef2d8484-99b6-4881-b0a8-7bd33cce1edb?share=post_link",
     "paidUrl": null,
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2949320/c9c9c3ca114d41226c6007e4ebf9c1f3256b4d78/header.jpg?t=1792489489",
+    "image": "assets/catalog-covers/ratatan.webp",
     "categories": [],
     "tags": [
       "Текст"
     ],
     "notes": null,
     "compatible": null,
-    "source": "https://github.com/Hayrizan/rtlc-team/blob/main/js/projects.js",
-    "gameDescription": "Ритмический экшен с элементами рогалика. Отдавайте команды в такт музыке и сражайтесь вместе с друзьями в кооперативе до четырёх игроков."
+    "source": "https://github.com/Hayrizan/rtlc-team/blob/6f60c67221213dfd0a84c966e425be11dc7c9a9f/js/projects.js",
+    "gameDescription": "Ритмический экшен с элементами рогалика. Отдавайте команды в такт музыке и сражайтесь вместе с друзьями в кооперативе до четырёх игроков.",
+    "features": [
+      "Текст"
+    ]
   },
   {
     "id": "kinitopet",
@@ -870,15 +975,18 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/2075070/",
     "boosty": "https://boosty.to/rtlc/posts/d81173f4-b533-4d5c-ae16-1211778175e5?share=post_link",
     "paidUrl": null,
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2075070/header.jpg?t=1776480908",
+    "image": "assets/catalog-covers/kinitopet.webp",
     "categories": [],
     "tags": [
       "Текст"
     ],
     "notes": null,
     "compatible": null,
-    "source": "https://github.com/Hayrizan/rtlc-team/blob/main/js/projects.js",
-    "gameDescription": "Виртуальный помощник с обликом аксолотля хочет стать вашим лучшим другом. Психологический хоррор разворачивается внутри знакомого рабочего стола."
+    "source": "https://github.com/Hayrizan/rtlc-team/blob/6f60c67221213dfd0a84c966e425be11dc7c9a9f/js/projects.js",
+    "gameDescription": "Виртуальный помощник с обликом аксолотля хочет стать вашим лучшим другом. Психологический хоррор разворачивается внутри знакомого рабочего стола.",
+    "features": [
+      "Текст"
+    ]
   },
   {
     "id": "buddy-simulator",
@@ -894,7 +1002,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/1269950/",
     "boosty": "https://boosty.to/rtlc/posts/9fa2ed68-c2e0-47e4-b615-6ab6ebd483f5",
     "paidUrl": null,
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1269950/6565c6ce539591aa5a95c005b95bb525b11007a9/header.jpg?t=1747255411",
+    "image": "assets/catalog-covers/buddy-simulator.webp",
     "categories": [],
     "tags": [
       "Текст",
@@ -902,13 +1010,17 @@ window.RTLC_CATALOG = [
     ],
     "notes": null,
     "compatible": null,
-    "source": "https://github.com/Hayrizan/rtlc-team/blob/main/js/projects.js",
+    "source": "https://github.com/Hayrizan/rtlc-team/blob/6f60c67221213dfd0a84c966e425be11dc7c9a9f/js/projects.js",
     "boostyTags": [
       "текст",
       "текстуры",
       "эксклюзивный"
     ],
-    "gameDescription": "Программа с винтажным интерфейсом знакомит вас с виртуальным другом, который запоминает ваши ответы. Со временем безобидное общение и игры меняются."
+    "gameDescription": "Программа с винтажным интерфейсом знакомит вас с виртуальным другом, который запоминает ваши ответы. Со временем безобидное общение и игры меняются.",
+    "features": [
+      "Текст",
+      "Текстуры"
+    ]
   },
   {
     "id": "smarter-fifth-grader",
@@ -924,15 +1036,18 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/1521160/",
     "boosty": "https://boosty.to/rtlc/posts/91bff4b2-89ec-4468-a1fe-b0c6b714645d?share=post_link",
     "paidUrl": null,
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1521160/98a30ce8e8bb734d6f50ee4434ac4758878068bc/header.jpg?t=1793705312",
+    "image": "assets/catalog-covers/smarter-fifth-grader.webp",
     "categories": [],
     "tags": [
       "Текст"
     ],
     "notes": null,
     "compatible": null,
-    "source": "https://github.com/Hayrizan/rtlc-team/blob/main/js/projects.js",
-    "gameDescription": "Викторина по мотивам телешоу: вопросы по школьным предметам, мини-игры и помощь одноклассников. Играть можно одному или с друзьями на одном экране."
+    "source": "https://github.com/Hayrizan/rtlc-team/blob/6f60c67221213dfd0a84c966e425be11dc7c9a9f/js/projects.js",
+    "gameDescription": "Викторина по мотивам телешоу: вопросы по школьным предметам, мини-игры и помощь одноклассников. Играть можно одному или с друзьями на одном экране.",
+    "features": [
+      "Текст"
+    ]
   },
   {
     "id": "poco",
@@ -941,7 +1056,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/3454610/",
     "boosty": "https://boosty.to/rtlc/posts/9f764d00-cb5b-43a9-8cc6-199ff185cb34",
     "source": "https://boosty.to/rtlc/posts/9f764d00-cb5b-43a9-8cc6-199ff185cb34",
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3454610/header.jpg?t=1773943099",
+    "image": "assets/catalog-covers/poco.webp",
     "type": "Русификатор",
     "status": "Вышел",
     "access": "Бесплатный",
@@ -952,7 +1067,11 @@ window.RTLC_CATALOG = [
       "бесплатный",
       "бесплатная игра"
     ],
-    "gameDescription": "Крошечного клоуна Поко изгоняют из бродячего цирка. Вместе с жителями Нижнего мира он решает головоломки и собирает ракету."
+    "gameDescription": "Крошечного клоуна Поко изгоняют из бродячего цирка. Вместе с жителями Нижнего мира он решает головоломки и собирает ракету.",
+    "features": [
+      "Текст",
+      "Текстуры"
+    ]
   },
   {
     "id": "desktop-explorer",
@@ -961,7 +1080,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/2527160/",
     "boosty": "https://boosty.to/rtlc/posts/1bb5c7db-2d19-4ee2-82d8-21ed23252452",
     "source": "https://boosty.to/rtlc/posts/1bb5c7db-2d19-4ee2-82d8-21ed23252452",
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2527160/b46833d5d59844beeed423eba57017414582f6d3/header.jpg?t=1795800682",
+    "image": "assets/catalog-covers/desktop-explorer.webp",
     "type": "Русификатор",
     "status": "Вышел",
     "access": "Бесплатный",
@@ -971,7 +1090,11 @@ window.RTLC_CATALOG = [
       "текстуры",
       "бесплатный"
     ],
-    "gameDescription": "Вы получаете старый компьютер дяди и обнаруживаете на нём следы исчезновения человека. Улики спрятаны среди писем, файлов и программ, оформленных под систему девяностых."
+    "gameDescription": "Вы получаете старый компьютер дяди и обнаруживаете на нём следы исчезновения человека. Улики спрятаны среди писем, файлов и программ, оформленных под систему девяностых.",
+    "features": [
+      "Текст",
+      "Текстуры"
+    ]
   },
   {
     "id": "avernum-4",
@@ -980,7 +1103,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/3882020/",
     "boosty": "https://boosty.to/rtlc/posts/1942a1e1-1826-41f3-87bf-7626d84ddc99",
     "source": "https://boosty.to/rtlc/posts/1942a1e1-1826-41f3-87bf-7626d84ddc99",
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3882020/ff49348837149f4062dffd5cc0a6308b0cea5af3/header.jpg?t=1763601221",
+    "image": "assets/catalog-covers/avernum-4.webp",
     "type": "Русификатор",
     "status": "Вышел",
     "access": "Бесплатный",
@@ -990,7 +1113,11 @@ window.RTLC_CATALOG = [
       "текстуры",
       "бесплатный"
     ],
-    "gameDescription": "Партийная ролевая игра об огромной подземной стране. Ваш отряд исследует пещеры, шахты и лабиринты на опасной окраине Авернума."
+    "gameDescription": "Партийная ролевая игра об огромной подземной стране. Ваш отряд исследует пещеры, шахты и лабиринты на опасной окраине Авернума.",
+    "features": [
+      "Текст",
+      "Текстуры"
+    ]
   },
   {
     "id": "snaptic",
@@ -999,7 +1126,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/5201040/",
     "boosty": "https://boosty.to/rtlc/posts/bf1ec718-6f51-43d5-8dae-8f3c93d50d22",
     "source": "https://boosty.to/rtlc/posts/bf1ec718-6f51-43d5-8dae-8f3c93d50d22",
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5201040/af62eeaa87bfb036f42dd8e9684f9ea997ebce65/header.jpg?t=1792114784",
+    "image": "assets/catalog-covers/snaptic.webp",
     "type": "Русификатор",
     "status": "Вышел",
     "access": "Бесплатный",
@@ -1009,7 +1136,10 @@ window.RTLC_CATALOG = [
       "текст",
       "демо"
     ],
-    "gameDescription": "Физический платформер-головоломка внутри отключённого от интернета ноутбука. Ваша задача — вспомнить пароль от Wi-Fi."
+    "gameDescription": "Физический платформер-головоломка внутри отключённого от интернета ноутбука. Ваша задача — вспомнить пароль от Wi-Fi.",
+    "features": [
+      "Текст"
+    ]
   },
   {
     "id": "you-will-not-remain",
@@ -1018,7 +1148,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/1776160/",
     "boosty": "https://boosty.to/rtlc/posts/58a51e5c-265d-4a62-b514-84fb9c476826",
     "source": "https://boosty.to/rtlc/posts/58a51e5c-265d-4a62-b514-84fb9c476826",
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1776160/header.jpg?t=1642311892",
+    "image": "assets/catalog-covers/you-will-not-remain.webp",
     "type": "Русификатор",
     "status": "Вышел",
     "access": "Бесплатный",
@@ -1028,7 +1158,10 @@ window.RTLC_CATALOG = [
       "бесплатный",
       "бесплатная игра"
     ],
-    "gameDescription": "Город поглощает необъяснимый ужас, и вам остаётся пережидать его в квартире. Короткая история об одиночестве и изоляции."
+    "gameDescription": "Город поглощает необъяснимый ужас, и вам остаётся пережидать его в квартире. Короткая история об одиночестве и изоляции.",
+    "features": [
+      "Текст"
+    ]
   },
   {
     "id": "sable",
@@ -1037,7 +1170,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/757310/",
     "boosty": "https://boosty.to/rtlc/posts/21301ca9-50f0-44d1-a22a-d379e74c2519",
     "source": "https://boosty.to/rtlc/posts/21301ca9-50f0-44d1-a22a-d379e74c2519",
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/757310/header.jpg?t=1780992723",
+    "image": "assets/catalog-covers/sable.webp",
     "type": "Русификатор",
     "status": "Вышел",
     "access": "Бесплатный",
@@ -1046,7 +1179,10 @@ window.RTLC_CATALOG = [
       "текст",
       "бесплатный"
     ],
-    "gameDescription": "Сэйбл отправляется в обрядовое путешествие на ховербайке. В открытой пустыне её ждут кочевники, развалины и остовы старых кораблей."
+    "gameDescription": "Сэйбл отправляется в обрядовое путешествие на ховербайке. В открытой пустыне её ждут кочевники, развалины и остовы старых кораблей.",
+    "features": [
+      "Текст"
+    ]
   },
   {
     "id": "birdgut",
@@ -1055,7 +1191,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/1072390/",
     "boosty": "https://boosty.to/rtlc/posts/5b9f01ef-6b75-4d5a-a382-d2835cd3307f",
     "source": "https://boosty.to/rtlc/posts/5b9f01ef-6b75-4d5a-a382-d2835cd3307f",
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1072390/header.jpg?t=1664760499",
+    "image": "assets/catalog-covers/birdgut.webp",
     "type": "Русификатор",
     "status": "Вышел",
     "access": "Бесплатный",
@@ -1066,7 +1202,11 @@ window.RTLC_CATALOG = [
       "бесплатный",
       "бесплатная игра"
     ],
-    "gameDescription": "Пчела-изгой оказывается проглоченной птицей и обнаруживает внутри целую систему фабрик. Это нарисованный от руки платформер с головоломками."
+    "gameDescription": "Пчела-изгой оказывается проглоченной птицей и обнаруживает внутри целую систему фабрик. Это нарисованный от руки платформер с головоломками.",
+    "features": [
+      "Текст",
+      "Текстуры"
+    ]
   },
   {
     "id": "road-of-dust",
@@ -1075,7 +1215,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/3895110/",
     "boosty": "https://boosty.to/rtlc/posts/1d0edad1-049d-47a7-a301-990fd04a1737",
     "source": "https://boosty.to/rtlc/posts/1d0edad1-049d-47a7-a301-990fd04a1737",
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3895110/8b2f5aaa7e2a06ff809f055a399d03025d9a7adb/header.jpg?t=1794426365",
+    "image": "assets/catalog-covers/road-of-dust.webp",
     "type": "Русификатор",
     "status": "Вышел",
     "access": "Бесплатный",
@@ -1085,7 +1225,10 @@ window.RTLC_CATALOG = [
       "бесплатный",
       "демо"
     ],
-    "gameDescription": "Пиксельный сюжетный хоррор в духе игр девяностых. В разрушенном мире героиня пытается выжить и защитить дочь."
+    "gameDescription": "Пиксельный сюжетный хоррор в духе игр девяностых. В разрушенном мире героиня пытается выжить и защитить дочь.",
+    "features": [
+      "Текст"
+    ]
   },
   {
     "id": "lost-in-vivo",
@@ -1094,7 +1237,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/963710/",
     "boosty": "https://boosty.to/rtlc/posts/64e46bae-8726-45c6-8470-ceec64971c6c",
     "source": "https://boosty.to/rtlc/posts/64e46bae-8726-45c6-8470-ceec64971c6c",
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/963710/header.jpg?t=1712256980",
+    "image": "assets/catalog-covers/lost-in-vivo.webp",
     "type": "Русификатор",
     "status": "Вышел",
     "access": "Бесплатный",
@@ -1105,7 +1248,11 @@ window.RTLC_CATALOG = [
       "текст",
       "текстуры"
     ],
-    "gameDescription": "Во время шторма собака-помощник пропадает в канализации. Поиски превращаются в клаустрофобное путешествие под городом."
+    "gameDescription": "Во время шторма собака-помощник пропадает в канализации. Поиски превращаются в клаустрофобное путешествие под городом.",
+    "features": [
+      "Текст",
+      "Текстуры"
+    ]
   },
   {
     "id": "reminiscence",
@@ -1114,7 +1261,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/1675140/",
     "boosty": "https://boosty.to/rtlc/posts/06b3bc54-47e7-46a8-94c8-bd46bf39ff1a",
     "source": "https://boosty.to/rtlc/posts/06b3bc54-47e7-46a8-94c8-bd46bf39ff1a",
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1675140/header.jpg?t=1626066089",
+    "image": "assets/catalog-covers/reminiscence.webp",
     "type": "Русификатор",
     "status": "Вышел",
     "access": "Бесплатный",
@@ -1125,7 +1272,11 @@ window.RTLC_CATALOG = [
       "бесплатный",
       "бесплатная игра"
     ],
-    "gameDescription": "Психологический хоррор, в котором головоломки связывают два времени. Переключаясь между ними, вы восстанавливаете обрывки воспоминаний."
+    "gameDescription": "Психологический хоррор, в котором головоломки связывают два времени. Переключаясь между ними, вы восстанавливаете обрывки воспоминаний.",
+    "features": [
+      "Текст",
+      "Текстуры"
+    ]
   },
   {
     "id": "babbdi",
@@ -1134,7 +1285,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/2240530/",
     "boosty": "https://boosty.to/rtlc/posts/1013d016-8b57-48cc-8087-0c31daceedab",
     "source": "https://boosty.to/rtlc/posts/1013d016-8b57-48cc-8087-0c31daceedab",
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2240530/header.jpg?t=1671699788",
+    "image": "assets/catalog-covers/babbdi.webp",
     "type": "Русификатор",
     "status": "Вышел",
     "access": "Бесплатный",
@@ -1148,7 +1299,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/2612680/",
     "boosty": "https://boosty.to/rtlc/posts/e53975e8-71dd-41f3-b622-1a82203dbe63",
     "source": "https://boosty.to/rtlc/posts/e53975e8-71dd-41f3-b622-1a82203dbe63",
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2612680/header.jpg?t=1727596063",
+    "image": "assets/catalog-covers/cureocity.webp",
     "type": "Русификатор",
     "status": "Вышел",
     "access": "Бесплатный",
@@ -1157,7 +1308,10 @@ window.RTLC_CATALOG = [
       "бесплатный",
       "текст"
     ],
-    "gameDescription": "Короткое приключение команды Bread On Board, выросшее из игры для джема. Его история рассчитана примерно на один вечер."
+    "gameDescription": "Короткое приключение команды Bread On Board, выросшее из игры для джема. Его история рассчитана примерно на один вечер.",
+    "features": [
+      "Текст"
+    ]
   },
   {
     "id": "deepest-sword",
@@ -1166,7 +1320,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/1647160/",
     "boosty": "https://boosty.to/rtlc/posts/c7f5b549-9e5a-4456-8d21-09425d0468e3",
     "source": "https://boosty.to/rtlc/posts/c7f5b549-9e5a-4456-8d21-09425d0468e3",
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1647160/header.jpg?t=1630307975",
+    "image": "assets/catalog-covers/deepest-sword.webp",
     "type": "Русификатор",
     "status": "Вышел",
     "access": "Бесплатный",
@@ -1176,7 +1330,10 @@ window.RTLC_CATALOG = [
       "бесплатный",
       "бесплатная игра"
     ],
-    "gameDescription": "Рыцарь пробирается к дракону с мечом, который постепенно растёт. Чем длиннее клинок, тем сложнее пролезать с ним через пещеру."
+    "gameDescription": "Рыцарь пробирается к дракону с мечом, который постепенно растёт. Чем длиннее клинок, тем сложнее пролезать с ним через пещеру.",
+    "features": [
+      "Текст"
+    ]
   },
   {
     "id": "bloody-hell",
@@ -1185,7 +1342,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/2056220/",
     "boosty": "https://boosty.to/rtlc/posts/1ce84942-b1c9-4a0b-9cd9-2c5a2c53375c",
     "source": "https://boosty.to/rtlc/posts/1ce84942-b1c9-4a0b-9cd9-2c5a2c53375c",
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2056220/header.jpg?t=1792414825",
+    "image": "assets/catalog-covers/bloody-hell.webp",
     "type": "Русификатор",
     "status": "Вышел",
     "access": "Бесплатный",
@@ -1199,7 +1356,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/3478700/",
     "boosty": "https://boosty.to/rtlc/posts/35f5f05c-7c6b-470c-933b-a58b692700d3",
     "source": "https://boosty.to/rtlc/posts/35f5f05c-7c6b-470c-933b-a58b692700d3",
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3478700/header.jpg?t=1747772265",
+    "image": "assets/catalog-covers/the-children-of-clay.webp",
     "type": "Русификатор",
     "status": "Вышел",
     "access": "Бесплатный",
@@ -1213,7 +1370,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/1411910/",
     "boosty": "https://boosty.to/rtlc/posts/4045ae6d-36f2-4629-8a6c-eed256a8340d",
     "source": "https://boosty.to/rtlc/posts/4045ae6d-36f2-4629-8a6c-eed256a8340d",
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1411910/ea0eae1151766edce750962ac20a748144c8d252/header.jpg?t=1788574985",
+    "image": "assets/catalog-covers/fallen-aces.webp",
     "type": "Русификатор",
     "status": "Вышел",
     "access": "Бесплатный",
@@ -1230,7 +1387,10 @@ window.RTLC_CATALOG = [
       "текст",
       "бесплатный"
     ],
-    "gameDescription": "Криминальный шутер в духе девяностых, оформленный как нуарный комикс. Исследуйте уровни, где можно пробраться тихо или устроить драку."
+    "gameDescription": "Криминальный шутер в духе девяностых, оформленный как нуарный комикс. Исследуйте уровни, где можно пробраться тихо или устроить драку.",
+    "features": [
+      "Текст"
+    ]
   },
   {
     "id": "bo-teal-lotus",
@@ -1239,7 +1399,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/1614440/",
     "boosty": "https://boosty.to/rtlc/posts/889f867e-82ac-41cf-912e-580a4ca1bef9",
     "source": "https://boosty.to/rtlc/posts/889f867e-82ac-41cf-912e-580a4ca1bef9",
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1614440/6b85d1972956dc6e4efd1b1b4974803305ecc158/header.jpg?t=1787628184",
+    "image": "assets/catalog-covers/bo-teal-lotus.webp",
     "type": "Русификатор",
     "status": "Вышел",
     "access": "Бесплатный",
@@ -1248,7 +1408,10 @@ window.RTLC_CATALOG = [
       "текст",
       "бесплатный"
     ],
-    "gameDescription": "Рисованная метроидвания по мотивам японского фольклора. Вместе с Бо вы осваиваете воздушную акробатику и путешествуете по миру духов и ёкаев."
+    "gameDescription": "Рисованная метроидвания по мотивам японского фольклора. Вместе с Бо вы осваиваете воздушную акробатику и путешествуете по миру духов и ёкаев.",
+    "features": [
+      "Текст"
+    ]
   },
   {
     "id": "monster-prom",
@@ -1257,7 +1420,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/743450/",
     "boosty": "https://boosty.to/rtlc/posts/5a29516e-1790-41ee-b26d-39af1e49f6ff",
     "source": "https://boosty.to/rtlc/posts/5a29516e-1790-41ee-b26d-39af1e49f6ff",
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/743450/header.jpg?t=1786381243",
+    "image": "assets/catalog-covers/monster-prom.webp",
     "type": "Русификатор",
     "status": "Вышел",
     "access": "Бесплатный",
@@ -1267,7 +1430,11 @@ window.RTLC_CATALOG = [
       "текстуры",
       "бесплатный"
     ],
-    "gameDescription": "До выпускного бала в школе монстров осталось три недели. В этой комедийной игре о свиданиях можно одному или с друзьями попытаться найти пару."
+    "gameDescription": "До выпускного бала в школе монстров осталось три недели. В этой комедийной игре о свиданиях можно одному или с друзьями попытаться найти пару.",
+    "features": [
+      "Текст",
+      "Текстуры"
+    ]
   },
   {
     "id": "lucid-cats",
@@ -1276,7 +1443,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/4778540/",
     "boosty": "https://boosty.to/rtlc/posts/fa7e29ba-d63b-4001-9411-eea861e936fe",
     "source": "https://boosty.to/rtlc/posts/fa7e29ba-d63b-4001-9411-eea861e936fe",
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4778540/a7eca735be2b883b76eb788d1e84dd5ff8de96df/header.jpg?t=1795542694",
+    "image": "assets/catalog-covers/lucid-cats.webp",
     "type": "Русификатор",
     "status": "Вышел",
     "access": "Бесплатный",
@@ -1286,7 +1453,11 @@ window.RTLC_CATALOG = [
       "текстуры",
       "бесплатный"
     ],
-    "gameDescription": "Кооперативный хоррор для компании до четырёх человек. Вы погружаетесь в общий сон, собираете ценности и ищете выход из постоянно меняющихся пространств."
+    "gameDescription": "Кооперативный хоррор для компании до четырёх человек. Вы погружаетесь в общий сон, собираете ценности и ищете выход из постоянно меняющихся пространств.",
+    "features": [
+      "Текст",
+      "Текстуры"
+    ]
   },
   {
     "id": "am-i-nima",
@@ -1295,7 +1466,7 @@ window.RTLC_CATALOG = [
     "steam": "https://store.steampowered.com/app/3224600/",
     "boosty": "https://boosty.to/rtlc/posts/2bf52298-f6dd-4ba1-8cb4-825aa7a7d19c",
     "source": "https://boosty.to/rtlc/posts/2bf52298-f6dd-4ba1-8cb4-825aa7a7d19c",
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3224600/ec4c212665296bd88ee2cb506455d6b1ceeb2c30/header.jpg?t=1795801195",
+    "image": "assets/catalog-covers/am-i-nima.webp",
     "type": "Русификатор",
     "status": "Вышел",
     "access": "Бесплатный",
@@ -1320,6 +1491,10 @@ window.RTLC_CATALOG = [
       "текстуры",
       "бесплатный"
     ],
-    "gameDescription": "Нима просыпается без ясных воспоминаний и должна убедить мать выпустить её. Исследование дома открывает новые слова, которые можно сочетать и использовать в разговорах."
+    "gameDescription": "Нима просыпается без ясных воспоминаний и должна убедить мать выпустить её. Исследование дома открывает новые слова, которые можно сочетать и использовать в разговорах.",
+    "features": [
+      "Текст",
+      "Текстуры"
+    ]
   }
 ];

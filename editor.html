@@ -4,14 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="robots" content="noindex">
-  <title>Редактор · RTLC TEAM</title>
   <link rel="icon" href="./assets/rtlc-bear-icon.png">
   <link rel="stylesheet" href="./editor.css">
   <script defer src="./catalog.js"></script>
   <script defer src="./release-content.js"></script>
   <script defer src="./sections.js"></script>
+  <script defer src="./release-schema.js"></script>
   <script defer src="./editor.js"></script>
+  <title>Редактор каталога · RTLC TEAM</title>
+  <meta name="description" content="Локальный редактор каталога русификаторов RTLC TEAM.">
+  <link rel="canonical" href="https://hayrizan.github.io/rtlc-team/editor.html">
+  <meta name="robots" content="noindex,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="RTLC TEAM">
+  <meta property="og:title" content="Редактор каталога · RTLC TEAM">
+  <meta property="og:description" content="Локальный редактор каталога русификаторов RTLC TEAM.">
+  <meta property="og:image" content="https://hayrizan.github.io/rtlc-team/assets/hero.webp">
+  <meta property="og:url" content="https://hayrizan.github.io/rtlc-team/editor.html">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
   <a class="skip" href="#workspace">К редактору</a>
@@ -28,7 +39,7 @@
         <h1 id="page-title">Редактор каталога</h1>
         <p>Изменения хранятся только в этом браузере и не публикуются. Не добавляйте пароли или личные данные. Скачайте JSON, чтобы сохранить резервную копию.</p>
       </div>
-      <a class="button primary" href="./index.html?draft=1" target="_blank" rel="noopener">Открыть черновик <span aria-hidden="true">↗</span></a>
+      <p id="draft-preview" class="hint">Предпросмотр доступен при локальном запуске сайта. Здесь можно сохранить черновик в браузере или скачать JSON.</p>
     </section>
     <div class="transfer" aria-label="Действия с каталогом">
       <button id="import-button" type="button">Импорт JSON</button>
@@ -39,21 +50,20 @@
     </div>
     <p id="feedback" role="status" aria-live="polite"></p>
     <nav class="tabs" aria-label="Разделы редактора">
-      <button type="button" data-section="projects" aria-pressed="true">Проекты</button>
-      <button type="button" data-section="news" aria-pressed="false">Новости</button>
+      <button type="button" data-section="projects" aria-pressed="true">Русификаторы</button>
       <button type="button" data-section="team" aria-pressed="false">Команда</button>
       <button type="button" data-section="categories" aria-pressed="false">Категории</button>
     </nav>
     <div class="grid">
       <aside class="panel records" aria-labelledby="record-heading">
-        <h2 id="record-heading">Проекты</h2>
-        <button id="new" type="button" class="create">+ Добавить проект</button>
+        <h2 id="record-heading">Русификаторы</h2>
+        <button id="new" type="button" class="create">+ Добавить релиз</button>
         <label for="filter">Поиск по списку</label>
         <input id="filter" type="search" placeholder="Например, Endacopia">
         <ul id="records" aria-label="Список записей"></ul>
       </aside>
       <section class="panel detail" id="detail" aria-labelledby="detail-heading">
-        <h2 id="detail-heading" tabindex="-1">Проекты</h2>
+        <h2 id="detail-heading" tabindex="-1">Русификаторы</h2>
         <p id="splash">Выберите запись из списка или создайте новую.</p>
         <form id="form" hidden></form>
       </section>

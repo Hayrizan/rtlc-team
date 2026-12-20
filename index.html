@@ -4,13 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c1f">
-  <meta name="description" content="Радио, записки, субтитры, целые миры. Русификаторы игр RTLC TEAM: каталог переводов, озвучка, инструкции по установке, проекты и новости команды.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="RTLC TEAM • Русификаторы и локализация игр">
-  <meta property="og:description" content="Фанатские переводы, озвучка и модификации. Найдите свою игру в каталоге RTLC TEAM.">
-  <meta property="og:image" content="./assets/hero.webp">
-  <meta property="og:locale" content="ru_RU">
-  <title>RTLC TEAM • Русификаторы и локализация игр</title>
   <link rel="icon" type="image/png" href="./assets/rtlc-bear-icon.png">
   <link rel="preload" href="./assets/hero.webp" as="image" fetchpriority="high">
   <link rel="preload" href="./assets/inter.woff" as="font" type="font/woff" crossorigin>
@@ -22,6 +15,8 @@
   <link rel="stylesheet" href="./sections.css">
   <link rel="stylesheet" href="./catalog-ui.css">
   <link rel="stylesheet" href="./details.css">
+  <link rel="stylesheet" href="./comparison.css">
+  <script defer src="./image-metadata.js"></script>
   <script defer src="./catalog.js"></script>
   <script defer src="./catalog.en.js"></script>
   <script defer src="./locale.js"></script>
@@ -31,31 +26,42 @@
   <script defer src="./release-content.js"></script>
   <script defer src="./sections.js"></script>
   <script defer src="./catalog-ui.js"></script>
+  <script defer src="./release-schema.js"></script>
   <script defer src="./details.js"></script>
-  <script defer src="./weather.js"></script>
   <script defer src="./scene.js"></script>
+  <script defer src="./weather.js"></script>
+  <script defer src="./comparison-config.js"></script>
+  <script defer src="./comparison.js"></script>
   <script defer src="./app.js"></script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Organization","name":"RTLC TEAM","alternateName":"Russian Translate Localisation Crew","sameAs":["https://boosty.to/rtlc","https://t.me/RTLC_Team","https://t.me/RTLC_News","https://discord.com/invite/6Hbr8G28SN","https://www.youtube.com/@rtlc.localization"]}
   </script>
+  <title>RTLC TEAM · Русификаторы игр</title>
+  <meta name="description" content="Команда RTLC переводит игры на русский: диалоги и интерфейс, текстуры, шрифты и озвучка. Найдите свою игру и инструкцию по установке.">
+  <link rel="canonical" href="https://hayrizan.github.io/rtlc-team/">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="RTLC TEAM">
+  <meta property="og:title" content="RTLC TEAM · Русификаторы игр">
+  <meta property="og:description" content="Команда RTLC переводит игры на русский: диалоги и интерфейс, текстуры, шрифты и озвучка. Найдите свою игру и инструкцию по установке.">
+  <meta property="og:image" content="https://hayrizan.github.io/rtlc-team/assets/hero.webp">
+  <meta property="og:url" content="https://hayrizan.github.io/rtlc-team/">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
   <a class="skip" href="#main" id="skip">Перейти к содержимому</a>
-  <div id="draft" hidden>Локальный черновик. Его видите только вы. <a href="./editor.html">К редактору</a> · <a href="./">Открыть сайт</a></div>
   <header id="header">
     <div class="wrap head-row">
       <a class="identity" href="#home" aria-label="RTLC TEAM, на главную">
         <img class="brand-bear" src="./assets/rtlc-bear.webp" alt="" width="44" height="44">
-        <span class="brand-body"><b class="brand">RTLC <em>TEAM</em></b><small>Русификаторы · Локализация · Моды</small></span>
+        <span class="brand-body"><b class="brand">RTLC <em>TEAM</em></b><small>Русская локализация игр</small></span>
       </a>
       <nav class="nav" id="nav" aria-label="Навигация по сайту">
         <a href="#home" data-page="home"><i data-icon="home"></i>Главная</a>
         <a href="#catalog" data-page="catalog"><i data-icon="pad"></i>Русификаторы</a>
-        <a href="#projects" data-page="projects"><i data-icon="layers"></i>Проекты</a>
-        <a href="#news" data-page="news"><i data-icon="bell"></i>Новости</a>
         <a href="#team" data-page="team"><i data-icon="team"></i>О команде</a>
         <a href="#support" data-page="support"><i data-icon="heart"></i>Поддержка</a>
-        <div class="nav-socials" data-socials="compact"></div>
       </nav>
       <div class="top-tools">
         <div class="lang-switch" id="site-languages" role="group" aria-label="Язык сайта">
@@ -157,7 +163,7 @@
           <div class="hero-copy">
             <h1 class="brand">RTLC <em>TEAM</em></h1>
             <h2>Переводим игры на русский</h2>
-            <p>От реплик героев до вывесок на улицах. Делаем русификаторы для инди, хорроров и&nbsp;классики.</p>
+            <p>Переводим диалоги, перерисовываем вывески и подбираем шрифты для кириллицы.</p>
             <div class="actions">
               <a class="btn primary" href="#catalog"><i data-icon="download"></i>Наши переводы</a>
               <a class="btn secondary" href="#team"><i data-icon="info"></i>О команде</a>
@@ -165,13 +171,15 @@
           </div>
         </div>
       </div>
-      <details class="compact-books wrap" id="mobileBooks"><summary><i data-icon="book"></i>Разделы сайта<i data-icon="down"></i></summary><div id="bookList"></div></details>
-      <div class="features wrap">
-        <a href="#catalog"><i data-icon="language"></i><span><b>Русификаторы</b><small>Текст, интерфейс, графика<br>и игровая озвучка</small></span></a>
-        <a href="#projects"><i data-icon="pad"></i><span><b>Атмосферные игры</b><small>Инди, ретро, хорроры<br>и необычные проекты</small></span></a>
-        <a href="#projects"><i data-icon="grid"></i><span><b>Качество и точность</b><small>Адаптация текста<br>и проверка в игре</small></span></a>
-        <a href="#support"><i data-icon="heart"></i><span><b>Помощь игрокам</b><small>Сбор отзывов, исправления<br>и поддержка в чате</small></span></a>
-      </div>
+      <nav class="wrap site-sections" aria-labelledby="sections-heading">
+        <h2 id="sections-heading">Разделы сайта</h2>
+        <div class="features">
+          <a href="#catalog"><i data-icon="pad"></i><span><b>Каталог русификаторов</b><small>Найдите игру и скачайте перевод.</small></span></a>
+          <a href="#team"><i data-icon="team"></i><span><b>О команде</b><small>Кто переводит игры и как мы работаем.</small></span></a>
+          <a href="#support?topic=install"><i data-icon="book"></i><span><b>Установка и помощь</b><small>Установите перевод или сообщите об ошибке.</small></span></a>
+          <a href="https://t.me/RTLC_News" target="_blank" rel="noopener noreferrer"><i data-icon="telegram"></i><span><b>Наш Telegram</b><small>Следите за релизами и обновлениями.</small></span></a>
+        </div>
+      </nav>
       <div class="wrap modules">
         <section class="releases panel" aria-label="Выбор команды">
           <div class="row">
@@ -180,17 +188,23 @@
           </div>
           <div class="slider">
             <button type="button" class="icon-btn prev" aria-label="Предыдущие релизы" id="prev"><i data-icon="left"></i></button>
-            <div id="featured" class="featured" aria-live="polite"></div>
+            <div id="featured" class="featured" aria-live="polite"><!-- RTLC:FEATURED:START -->
+<a class="feat-card" href="game/homebody/" style="--h:195" aria-label="Подробнее: Homebody"><span class="feat-art"><img src="assets/catalog-verified/homebody/header.webp" alt="" width="460" height="215" loading="lazy" decoding="async"><span class="ru-mark">RU</span></span><span class="feat-body"><b>Homebody</b><small>Текст и текстуры · Бесплатный</small></span></a>
+<a class="feat-card" href="game/overboard/" style="--h:304" aria-label="Подробнее: Overboard!"><span class="feat-art"><img src="assets/catalog-verified/overboard/header.webp" alt="" width="460" height="215" loading="lazy" decoding="async"><span class="ru-mark">RU</span></span><span class="feat-body"><b>Overboard!</b><small>Текст · Бесплатный</small></span></a>
+<a class="feat-card" href="game/venba/" style="--h:194" aria-label="Подробнее: Venba"><span class="feat-art"><img src="assets/catalog-verified/venba/header.webp" alt="" width="460" height="215" loading="lazy" decoding="async"><span class="ru-mark">RU</span></span><span class="feat-body"><b>Venba</b><small>Текст и текстуры · Бесплатный</small></span></a>
+<a class="feat-card" href="game/drug-lord-tycoon/" style="--h:305" aria-label="Подробнее: Drug Lord Tycoon"><span class="feat-art"><img src="assets/catalog-verified/drug-lord-tycoon/source-banner.webp" alt="" width="616" height="353" loading="lazy" decoding="async"><span class="ru-mark">RU</span></span><span class="feat-body"><b>Drug Lord Tycoon</b><small>Текст и текстуры · Бесплатный</small></span></a>
+<!-- RTLC:FEATURED:END --></div>
             <button type="button" class="icon-btn next" aria-label="Следующие релизы" id="next"><i data-icon="right"></i></button>
           </div>
           <div class="pager" id="pager"></div>
         </section>
         <aside class="about panel">
-          <a class="identity" href="#team"><img class="brand-bear" src="./assets/rtlc-bear.webp" alt="" width="44" height="44"><b class="brand">RTLC <em>TEAM</em></b></a>
-          <p>Мы переводчики и энтузиасты, которые помогают любимым играм заговорить по-русски.</p>
+          <a class="identity" href="#team"><img loading="lazy" decoding="async" class="brand-bear" src="./assets/rtlc-bear.webp" alt="" width="44" height="44"><b class="brand">RTLC <em>TEAM</em></b></a>
+          <p>Помимо текста и графики, работаем со звуком: готовим нейроозвучку или записываем реплики с актёрами. Состав перевода указан в карточке игры.</p>
           <div class="stats" id="stats"></div>
         </aside>
       </div>
+      <div class="wrap" id="release-comparison"></div>
       <div class="wrap lower">
         <div class="panel quote">
           <i data-icon="quote"></i>
@@ -198,18 +212,24 @@
         </div>
         <section class="follow panel">
           <h2><i data-icon="bell"></i>Следите за обновлениями</h2>
-          <p>Новые переводы, исправления и анонсы проектов.</p>
-          <div data-socials="wide"></div>
+          <p>Выберите, где читать о новых переводах и обновлениях.</p>
+          <div data-socials="wide"><!-- RTLC:SOCIALS:START -->
+<a class="social boosty" href="https://boosty.to/rtlc" target="_blank" rel="noopener noreferrer" aria-label="Boosty RTLC TEAM">Boosty</a>
+<a class="social telegram" href="https://t.me/RTLC_News" target="_blank" rel="noopener noreferrer" aria-label="Telegram RTLC TEAM">Telegram</a>
+<a class="social discord" href="https://discord.com/invite/6Hbr8G28SN" target="_blank" rel="noopener noreferrer" aria-label="Discord RTLC TEAM">Discord</a>
+<a class="social youtube" href="https://www.youtube.com/@rtlc.localization" target="_blank" rel="noopener noreferrer" aria-label="YouTube RTLC TEAM">YouTube</a>
+<!-- RTLC:SOCIALS:END --></div>
         </section>
       </div>
     </section>
     <div class="wrap page" id="page" hidden></div>
-    <noscript><div class="wrap"><p>Для интерактивного каталога включите JavaScript. Все релизы доступны <a href="https://boosty.to/rtlc">на Boosty</a>, новости <a href="https://t.me/RTLC_News">в Telegram</a>.</p></div></noscript>
+    <noscript><div class="wrap"><p>Для интерактивного каталога включите JavaScript. Все релизы доступны <a href="https://boosty.to/rtlc">на Boosty</a>, обновления <a href="https://t.me/RTLC_News">в Telegram</a>.</p></div></noscript>
+  <noscript data-static-nav><div class="wrap"><nav aria-label="Разделы сайта без JavaScript"><a href="catalog/">Русификаторы</a> · <a href="team/">О команде</a> · <a href="support/">Поддержка</a></nav></div></noscript>
   </main>
   <footer>
     <div class="wrap foot-row">
       <span>© RTLC TEAM · Фанатские локализации игр</span>
-      <div><a href="#news">Новости</a><a href="https://t.me/RTLC_Team" target="_blank" rel="noopener noreferrer">Чат команды</a><a href="#support">Помощь</a><button type="button" id="openTerminal" aria-label="Открыть терминал"><i data-icon="terminal"></i>Терминал</button><a href="./editor.html">Редактор каталога</a></div>
+      <div><a href="https://t.me/RTLC_Team" target="_blank" rel="noopener noreferrer">Чат команды</a><a href="#support">Помощь</a><button type="button" id="openTerminal" aria-label="Открыть терминал"><i data-icon="terminal"></i>Терминал</button></div>
     </div>
   </footer>
   <dialog id="gallery" aria-labelledby="galleryTitle">

@@ -12,7 +12,7 @@
     low: {fps:20,dpr:1.1,density:2440,min:12,max:41,glass:4},
   };
   const rain = [], glass = [];
-  let quality, cfg, w = 0, h = 0, dpr = 0, inView = true, frame = 0, last = null, target = 0, cleared = true;
+  let quality, cfg, w = 0, h = 0, dpr = 0, inView = true, frame = 0, timer = 0, last = null, target = 0, cleared = true;
   const between = (min,max) => min + Math.random()*(max-min);
   const wrapX = x => x > w+24 ? -24 : x < -24 ? w+24 : x;
   const configuredQuality = () => Object.prototype.hasOwnProperty.call(configs,root.dataset.quality) ? root.dataset.quality : root.dataset.quality === 'off' ? 'off' : 'medium';
@@ -113,11 +113,19 @@
       last=now;
       target+=1000/cfg.fps;
     }
-    frame = requestAnimationFrame(animate);
+    if(cfg.fps===60) frame=requestAnimationFrame(animate);
+    else {
+      // Lower tiers do not wake the canvas on every display refresh.
+      timer=setTimeout(()=>{
+        timer=0;
+        if(active()) frame=requestAnimationFrame(animate);
+      },Math.max(0,target-performance.now()-4));
+    }
   }
   function stop() {
     if (frame) cancelAnimationFrame(frame);
-    frame = 0; last = null; target = 0;
+    if (timer) clearTimeout(timer);
+    frame = 0; timer = 0; last = null; target = 0;
   }
   function sync() {
     const next = configuredQuality(), changed = next!==quality;
@@ -133,7 +141,7 @@
     }
     resize(changed);
     if (active()) {
-      if (!frame) frame=requestAnimationFrame(animate);
+      if (!frame && !timer) frame=requestAnimationFrame(animate);
     } else stop();
   }
   if ('ResizeObserver' in window) new ResizeObserver(sync).observe(canvas);

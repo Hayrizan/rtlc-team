@@ -44,6 +44,7 @@
       image:cleanImg(raw.image),
       categories:entries(raw.categories),
       tags:entries(raw.tags),
+      features:window.RTLC_RELEASE_SCHEMA?.active(raw) || [],
     };
     const localized = window.RTLC_I18N?.project(raw) || raw;
     entry.needle = searchForm([localized.summary, localized.genre,localized.type,localized.access,...entries(localized.tags),...entries(localized.boostyTags),
@@ -83,7 +84,7 @@
       <header class="catalog-header">
         <p class="catalog-kicker">${icon('pad')} Библиотека RTLC TEAM</p>
         <h1 id="catalog-title">Каталог русификаторов</h1>
-        <p>Переводы, озвучка и модификации. Найдите игру или выберите раздел.</p>
+        <p>Русские переводы игр. Найдите игру по названию или выберите состав перевода.</p>
       </header>
       <form class="panel catalog-controls" role="search" aria-label="Поиск и фильтры каталога">
         <div class="catalog-search-row">
@@ -185,11 +186,13 @@
     p=window.RTLC_I18N?.project(p) || p;
     const details = [p.type,p.genre].filter(Boolean).join(' · ');
     const badges = [p.access].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('');
-    const tags = unique([...p.categories,...p.tags]).slice(0,4).map(t=>`<span>${esc(t)}</span>`).join('');
+    const features = p.features.map(value=>window.RTLC_RELEASE_SCHEMA.label(value,window.RTLC_I18N?.en));
+    const tags = unique([...features,...p.categories,...p.tags]).slice(0,5).map(t=>`<span>${esc(t)}</span>`).join('');
+    const [width,height] = window.RTLC_IMAGE_DIMENSIONS?.[p.image.replace(/^\.\//,'')] || [460,215];
     const foot = (p.version ? `<span>${esc(p.version)}</span>` : '') + (p.date ?
       `<time datetime="${p.date}">${esc(dateFormatter.format(new Date(`${p.date}T00:00:00Z`)))}</time>` : '');
     return `<li><a class="panel catalog-card" href="#game/${encodeURIComponent(p.id)}" aria-label="${esc(p.title)}: открыть карточку">
-      ${p.image ? `<div class="catalog-cover" aria-hidden="true"><img src="${esc(p.image)}" alt="" loading="lazy" decoding="async" width="460" height="215"></div>` : ''}
+      ${p.image ? `<div class="catalog-cover" aria-hidden="true"><img src="${esc(p.image)}" alt="" loading="lazy" decoding="async" width="${width}" height="${height}"></div>` : ''}
       <div class="catalog-card-body">
         ${badges ? `<div class="catalog-badges">${badges}</div>` : ''}
         <h2>${esc(p.title)}</h2>

@@ -8,24 +8,46 @@
     if (/^(?:\.\/)?assets\/[a-zA-Z0-9_./%-]+\.(?:avif|webp|png|jpe?g|gif|svg)$/i.test(src)) return src;
     try{const u = new URL(src);return u.protocol==='https:' && u.hostname && !u.username && !u.password ? src : '';}catch{return '';}
   }
+  function dimensions(path, width, height) {
+    const known = window.RTLC_IMAGE_DIMENSIONS?.[path.replace(/^\.\//,'')];
+    if (Array.isArray(known) && known.length===2 && known.every(n=>Number.isSafeInteger(n) && n>0)) [width,height]=known;
+    return `width="${width}" height="${height}"`;
+  }
   const raw = window.RTLC_CATALOG || [];
   const source = Array.isArray(raw) ? { projects:raw } : raw;
   const standard = window.RTLC_RELEASES.categories;
   let base = source;
-  if (new URLSearchParams(location.search).get('draft') === '1') {
-    $('draft').hidden = false;
+  const query = new URLSearchParams(location.search);
+  const localPreview = location.protocol === 'file:' ||
+    ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+  if (localPreview && query.get('draft') === '1') {
     try {
       const draft = JSON.parse(localStorage.getItem('rtlc.editor.v1'));
-      if (!draft || !Array.isArray(draft.projects)) throw Error('Нет локальной копии');
-      base = draft;
-    } catch { $('draft').firstChild.textContent = 'Нет сохранённого черновика. Показана основная версия. '; }
+      const ids = new Set();
+      if (draft && Array.isArray(draft.projects) && draft.projects.every(p => {
+        if (!p || typeof p.title !== 'string' || !p.title.trim() ||
+            typeof p.id !== 'string' || !/^[a-z0-9][a-z0-9_-]*$/i.test(p.id) || ids.has(p.id)) return false;
+        ids.add(p.id);
+        return true;
+      })) {
+        base = draft;
+        const banner = document.createElement('aside');
+        banner.id = 'draft';
+        banner.append('Локальный черновик. Его видите только вы. ');
+        const editor = document.createElement('a'), site = document.createElement('a');
+        editor.href = './editor.html'; editor.textContent = 'К редактору';
+        const clean = new URL(location.href); clean.searchParams.delete('draft');
+        site.href = clean.href; site.textContent = 'Открыть сайт';
+        banner.append(editor,' · ',site);
+        $('header').before(banner);
+      }
+    } catch { /* Without a valid local draft, keep the published catalog. */ }
   }
   const projects = (Array.isArray(base.projects) ? base.projects : []).filter(p=>p && typeof p.title === 'string' && typeof p.id === 'string' && /^[a-z0-9_-]+$/i.test(p.id)).map(p=>({...p,categories:window.RTLC_RELEASES.classify(p)}));
   const categories = standard;
-  const defaults = window.RTLC_DEFAULTS || {team:[],news:[]};
+  const defaults = window.RTLC_DEFAULTS || {team:[]};
   const team = Array.isArray(base.team) ? base.team : defaults.team;
-  const news = Array.isArray(base.news) ? base.news : defaults.news;
-  window.RTLC_DATA = {projects,team,news,categories};
+  window.RTLC_DATA = {projects,team,categories};
   const outlets = [
     ['discord','Discord','https://discord.com/invite/6Hbr8G28SN'],
     ['boosty','Boosty','https://boosty.to/rtlc'],
@@ -68,7 +90,7 @@
       const access = /бесплатн|free/i.test(p.access) ? 'Бесплатно' : (/эксклюзив|exclusive/i.test(p.access)?'Эксклюзив':'');
       const hue = [...p.id].reduce((n,c)=>n+c.charCodeAt(0),0)%330;
       return `<a class="feat-card" href="#game/${encodeURIComponent(p.id)}" style="--h:${hue};animation-delay:${i*30}ms" aria-label="Подробнее: ${escape(p.title)}" title="${escape(p.title)}">
-        ${source ? `<span class="feat-art"><img src="${escape(source)}" alt="" referrerpolicy="no-referrer" decoding="async"><span class="ru-mark">RU</span></span>` : ''}
+        ${source ? `<span class="feat-art"><img src="${escape(source)}" alt="" referrerpolicy="no-referrer" ${dimensions(source,460,215)} loading="lazy" decoding="async"><span class="ru-mark">RU</span></span>` : ''}
         <span class="feat-body"><b>${escape(p.title)}</b><small>${escape(kind || 'Локализация')}${access ? ` · <span class="access">${access}</span>` : ''}</small></span></a>`;
     }).join('') || '<p>Здесь появятся выпуски команды.</p>';
     $('pager').innerHTML=count>1 ? Array.from({length:count},(_,i)=>`<button data-index="${i}" aria-label="Группа релизов ${i+1}" aria-current="${group===i}"></button>`).join('') : '';
@@ -100,14 +122,13 @@
     ['code',released.filter(p=>p.categories.includes('Демо')).length,'демо','#catalog?cat=Демо']
   ].map(([i,n,label,url])=>`<a class="stat" href="${url}">${icon(i)}<span><b>${n}</b><small>${label}</small></span></a>`).join('');
 
-  // The desk books mirror the five non-home links in the main navigation.
+  // The book spines lead to the same destinations as the main navigation.
   const bookPages=[...$('nav').querySelectorAll('a[data-page]')].filter(a=>a.dataset.page!=='home');
-  const navBook=(a,i,compact)=>{
+  const navBook=(a,i)=>{
     const label=a.textContent.trim();
-    return `<a href="#${escape(a.dataset.page)}" class="${compact?'book-link':'book book-'+i}" data-tip="${escape(label)}" aria-label="${escape(label)}"><span>${escape(label)}</span></a>`;
+    return `<a href="#${escape(a.dataset.page)}" class="book book-${i}" data-tip="${escape(label)}" aria-label="${escape(label)}"><span>${escape(label)}</span></a>`;
   };
-  $('books').innerHTML=bookPages.map((a,i)=>navBook(a,i,false)).join('');
-  $('bookList').innerHTML=bookPages.map((a,i)=>navBook(a,i,true)).join('');
+  $('books').innerHTML=bookPages.map(navBook).join('');
 
   function showPopover(name,visible) {
     const menu=name==='menu', panel=$(menu?'nav':'settings'), trigger=$(name+'Button');
@@ -122,14 +143,14 @@
   document.addEventListener('click',e=>{
     if(!e.target.closest('#settings,#settingsButton,#menuButton,#nav')) hideAll();
     if(e.target.closest('#nav a')) showPopover('menu',false);
-    if(e.target.closest('.book,.book-link')) {window.RTLC_SOUND?.fx('page');$('mobileBooks').open=false;}
+    if(e.target.closest('.book')) window.RTLC_SOUND?.fx('page');
     else if(e.target.closest('button,a') && !e.target.closest('#windowCat,#kitty,#sound,#phones,dialog')) window.RTLC_SOUND?.fx('tap');
   });
   function compactHead(){document.body.classList.toggle('scrolled',window.scrollY>32);}
   compactHead();window.addEventListener('scroll',compactHead,{passive:true});
 
   let wantSearch=false, back='#catalog', gallery=[], index=0, lastProject, priorRoute='';
-  const names={home:'Русификаторы и локализация игр',catalog:'Каталог русификаторов',projects:'Проекты',news:'Новости',team:'О команде',support:'Поддержка'};
+  const names={home:'Русификаторы и локализация игр',catalog:'Каталог русификаторов',team:'О команде',support:'Поддержка'};
   function openSearch(){
     hideAll();
     if(location.hash.startsWith('#catalog')) {
@@ -157,8 +178,8 @@
     if(!n)return;
     index=(next+n)%n;
     const {src,original}=gallery[index];
-    $('slide').innerHTML=`<img src="${escape(original || src)}" alt="${escape(lastProject.title)}: ${original?'оригинал':'русская версия'}, кадр ${index+1}">`+
-      (original ? `<img class="over" src="${escape(src)}" alt="Русская версия"><label class="compare">Русский<input type="range" min="0" max="100" value="50" aria-label="Сравнить оригинал и перевод">Оригинал</label>` : '');
+    $('slide').innerHTML=`<img ${dimensions(original || src,1920,1080)} decoding="async" src="${escape(original || src)}" alt="${escape(lastProject.title)}: ${original?'оригинал':'русская версия'}, кадр ${index+1}">`+
+      (original ? `<img class="over" ${dimensions(src,1920,1080)} decoding="async" src="${escape(src)}" alt="Русская версия"><label class="compare">Русский<input type="range" min="0" max="100" value="50" aria-label="Сравнить оригинал и перевод">Оригинал</label>` : '');
     $('slide').style.setProperty('--cut','50%');
     $('slide').querySelector('input')?.addEventListener('input',e=>$('slide').style.setProperty('--cut',e.target.value+'%'));
     $('galleryTitle').textContent=lastProject.title;
@@ -184,8 +205,8 @@
   $('gallery').addEventListener('close',()=>{$('slide').replaceChildren();});
   function route(event){
     const previous = event?.oldURL ? new URL(event.oldURL).hash : priorRoute;
-    if(previous?.startsWith('#catalog') || previous==='#projects')back=previous;
-    const hash=location.hash.slice(1) || 'home';
+    if(previous?.startsWith('#catalog'))back=previous;
+    const hash=location.hash.slice(1) || document.documentElement.dataset.entryRoute || 'home';
     const [path,query]=hash.split('?');
     const [key,id]=path.split('/');
     const view=Object.hasOwn(names,key) || key==='game' ? key : 'home';
@@ -202,15 +223,18 @@
       if(link.dataset.page===(view==='game'?'catalog':view))link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
     });
-    let title=names[view] || (window.RTLC_I18N?.project(lastProject) || lastProject)?.title || 'Проект не найден';
+    let title=names[view] || (window.RTLC_I18N?.project(lastProject) || lastProject)?.title || 'Игра не найдена';
     document.title=`${title} • RTLC TEAM`;
     if(view==='catalog')window.RTLC_LIST.show(new URLSearchParams(query),wantSearch);
-    else if(view==='game')page.innerHTML=lastProject?window.RTLC_DETAIL(lastProject,back):'<h1>Проект не найден</h1><p>Проверьте название игры в каталоге.</p><a class="btn primary" href="#catalog">Открыть каталог</a>';
+    else if(view==='game')page.innerHTML=lastProject?window.RTLC_DETAIL(lastProject,back):'<h1>Игра не найдена</h1><p>Проверьте название игры в каталоге.</p><a class="btn primary" href="#catalog">Открыть каталог</a>';
     else if(view!=='home')page.innerHTML=window.RTLC_SECTION(view);
     else showPicks();
     if(!wantSearch && event)$('main').focus({preventScroll:true});
     wantSearch=false;
-    window.scrollTo({top:0,behavior:'instant'});
+    const topic = new URLSearchParams(query).get('topic');
+    const target = view==='support' && ['install','report'].includes(topic) ? $('help-'+topic) : null;
+    if (target) { target.focus({preventScroll:true}); target.scrollIntoView({block:'start'}); }
+    else window.scrollTo({top:0,behavior:'instant'});
     priorRoute=location.hash;
     document.dispatchEvent(new CustomEvent('rtlc-view',{detail:view}));
   }

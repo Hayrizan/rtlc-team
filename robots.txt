@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /rtlc-team/
+Sitemap: https://hayrizan.github.io/rtlc-team/sitemap.xml

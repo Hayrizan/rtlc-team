@@ -1,4 +1,4 @@
-/* UI localization for this static, hash-routed site. Project data and filter values stay canonical. */
+/* UI localization for this static, hash-routed site. Release data and filter values stay canonical. */
 (() => {
   'use strict';
   const params = new URLSearchParams(location.search);
@@ -21,13 +21,33 @@
     }
   }
   const dict = new Map([["Перейти к содержимому","Skip to content"],
-  ["Русификаторы · Локализация · Моды","Fan translations · Localization · Mods"],
+  ["Русская локализация игр","Russian game localization"],
+  ["Переводим диалоги, перерисовываем вывески и подбираем шрифты для кириллицы.","We translate dialogue, redraw signs and adapt game fonts for Cyrillic."],
+  ["Найдите игру и скачайте перевод.","Find a game and download its Russian patch."],
+  ["Кто переводит игры и как мы работаем.","Meet the translators and see how we work."],
+  ["Установка и помощь","Installation and help"],
+  ["Установите перевод или сообщите об ошибке.","Install a patch or report an issue."],
+  ["Наш Telegram","Our Telegram channel"],
+  ["Следите за релизами и обновлениями.","Follow new releases and patch updates."],
+  ["Помимо текста и графики, работаем со звуком: готовим нейроозвучку или записываем реплики с актёрами. Состав перевода указан в карточке игры.","We also work with audio, producing AI-generated voice tracks or recording actors. Each release lists what its patch includes."],
+  ["Выберите, где читать о новых переводах и обновлениях.","Choose where to follow new translations and patch updates."],
+  ["Русские переводы игр. Найдите игру по названию или выберите состав перевода.","Find a Russian patch by game title or by what the translation includes."],
+  ["Переводим игры на русский: работаем с диалогами и интерфейсом, перерисовываем текстуры и адаптируем шрифты для кириллицы. Для отдельных релизов готовим нейроозвучку или записываем голоса актёров.","We localize games into Russian, translating dialogue and menus, redrawing textures and adapting fonts for Cyrillic. Some releases also feature AI-generated voices or performances by voice actors."],
+  ["Напиши в чат, чем хочешь помочь: переводом, работой с графикой, озвучкой или проверкой игры.","Tell us how you’d like to help: translation, artwork, voice acting or playtesting."],
+  ["Посмотреть переводы","Explore our translations"],
+  ["Игра не найдена","Game not found"],
+  ["Переводы участника","Member translations"],
+  ["открыть редактор каталога","open the catalog editor"],
+  ["Как установить русификатор","How to install a translation"],
+  ["Найдите игру в каталоге и откройте карточку перевода.","Find your game in the catalog and open its release page."],
+  ["Сверьте магазин и версию игры с указанной совместимостью. Если данных нет, уточните их в чате команды.","Check the supported storefront and game version. If they aren’t listed, ask in the team chat."],
+  ["Скачайте архив по ссылке в карточке и следуйте инструкции именно этого выпуска: способ установки зависит от игры.","Download the archive from the release page and follow that release’s instructions. Installation steps vary by game."],
+  ["Нейроозвучка","AI voiceover"],
+  ["Живая озвучка","Human voice acting"],
   ["RTLC TEAM, на главную","RTLC TEAM home"],
   ["Навигация по сайту","Main navigation"],
   ["Главная","Home"],
   ["Русификаторы","Translations"],
-  ["Проекты","Projects"],
-  ["Новости","News"],
   ["О команде","About us"],
   ["Поддержка","Support"],
   ["Поиск по играм","Search games"],
@@ -64,33 +84,18 @@
   ["Спросить котика о переводах","Ask the cat about translation"],
   ["Мур?","Purr?"],
   ["Переводим игры на русский","We translate games into Russian"],
-  ["От реплик героев до вывесок на улицах. Делаем русификаторы для инди, хорроров и классики.","From dialogue to street signs, we make Russian patches for indie games, horror and classics."],
   ["Наши переводы","Explore our translations"],
   ["Разделы сайта","Explore the site"],
-  ["Текст, интерфейс, графика","Text, interfaces, graphics"],
-  ["и игровая озвучка","and voice acting"],
-  ["Атмосферные игры","Games with atmosphere"],
-  ["Инди, ретро, хорроры","Indies, retro games, horror"],
-  ["и необычные проекты","and the unexpected"],
-  ["Качество и точность","Quality and accuracy"],
-  ["Адаптация текста","Text adaptation"],
-  ["и проверка в игре","and in-game testing"],
-  ["Помощь игрокам","Player support"],
-  ["Сбор отзывов, исправления","Feedback, fixes"],
-  ["и поддержка в чате","and help in chat"],
   ["Выбор команды","Team picks"],
   ["Наши релизы","Our releases"],
   ["Все переводы","All translations"],
   ["Предыдущие релизы","Previous releases"],
   ["Следующие релизы","Next releases"],
-  ["Мы переводчики и энтузиасты, которые помогают любимым играм заговорить по-русски.","We’re a team of translators and fans bringing the games we love to Russian-speaking players."],
   ["Иногда игра раскрывается по-настоящему только на родном языке.","Sometimes a game only truly clicks in your own language."],
   ["Следите за обновлениями","Follow our work"],
-  ["Новые переводы, исправления и анонсы проектов.","New translations, patch updates and project announcements."],
   ["© RTLC TEAM · Фанатские локализации игр","© RTLC TEAM · Fan game translations"],
   ["Чат команды","Team chat"],
   ["Помощь","Help"],
-  ["Редактор каталога","Catalog editor (in Russian)"],
   ["Открыть терминал","Open terminal"],
   ["Скриншоты","Screenshots"],
   ["Закрыть","Close"],
@@ -112,7 +117,6 @@
   ["Порядок каталога","Catalog order"],
   ["Библиотека RTLC TEAM","RTLC TEAM library"],
   ["Каталог русификаторов","Translation catalog"],
-  ["Переводы, озвучка и модификации. Найдите игру или выберите раздел.","Browse translations, voice packs and mods. Search for a game or choose a category."],
   ["Поиск и фильтры каталога","Search and filter the catalog"],
   ["Поиск по каталогу","Search the catalog"],
   ["Название игры или ключевое слово","Game title or keyword"],
@@ -125,7 +129,6 @@
   ["Попробуйте сократить запрос или убрать часть фильтров.","Try a shorter search or remove a filter."],
   ["Подробнее","Details"],
   ["Перевод текста","Text translation"],
-  ["Редактура","Editing"],
   ["Интерфейс","Interface"],
   ["Текстуры","Textures"],
   ["Шрифты","Fonts"],
@@ -133,31 +136,14 @@
   ["Тестирование","Testing"],
   ["Перевод и локализация","Translation and localization"],
   ["Участник команды","Team member"],
-  ["Этапы локализации","Localization stages"],
-  ["Этапы без подтверждённых данных показаны без процентов.","Percentages are shown only where progress has been confirmed."],
-  ["О проекте","Project details"],
-  ["Рабочий стол","Workbench"],
-  ["Здесь проекты, над которыми мы работаем. Готовые русификаторы и инструкции по установке собраны в каталоге.","Here’s what we’re working on. Released translations and installation instructions are in the catalog."],
-  ["Новости команды","Team news"],
-  ["Анонсов пока нет. За выпусками можно следить в каталоге и новостях.","Nothing announced yet. Check the catalog or news feed for releases."],
-  ["Лента RTLC TEAM","RTLC TEAM feed"],
-  ["Новые русификаторы, обновления команды и избранные релизы из архива.","New Russian translations, team updates and highlights from the archive."],
   ["Новости в Telegram","News on Telegram"],
-  ["К переводу","View translation"],
-  ["Открыть публикацию","Read the post"],
-  ["Из архива","From the archive"],
-  ["Здесь пока нет публикаций.","No posts yet."],
-  ["Проекты участника","Member projects"],
   ["Ссылка участника","Member profile"],
   ["Команда RTLC","About RTLC TEAM"],
-  ["Делаем фанатские русские локализации игр. Работаем не только с репликами, но и с интерфейсом, шрифтами и текстом внутри игровых текстур.","We make fan translations of games into Russian. Alongside dialogue, we work on menus, fonts and text embedded in game art."],
   ["Как мы работаем","How we work"],
   ["От реплик до вывесок","From dialogue to street signs"],
   ["Сначала разбираемся, где игрок встречает текст: в разговоре, меню, записке или прямо на вывеске. После перевода проверяем его в игре: реплика должна подходить персонажу, а надпись читаться на своём месте.","We start by finding out where players see each line: in a conversation, a menu, a note or on a sign. Then we check it in the game. A line should sound right for the character, and lettering should be legible where it appears."],
   ["В карточке релиза указываем, кто переводил игру и какую часть работы выполнила наша команда. Если мы адаптировали существующий перевод, отдельно отмечаем его авторов.","Each release credits the people behind it and describes our contribution. When we adapt an existing translation, we credit its original translators."],
-  ["Проекты в работе","Work in progress"],
   ["Хочешь помочь с переводом?","Want to help translate a game?"],
-  ["Напиши в чат команды, чем хочешь заняться: переводом, вычиткой, технической частью или проверкой в игре.","Tell us what you’d like to help with: translating, editing, implementation or playtesting."],
   ["Написать в Telegram","Talk to us on Telegram"],
   ["Разработчикам","For developers"],
   ["Хотите обсудить русскую локализацию вашей игры? Напишите нам в Telegram или Discord. Ссылку на игру и пару слов о проекте можно прислать сразу.","Interested in a Russian translation of your game? Get in touch on Telegram or Discord. A link to your game and a little about the project are a good place to start."],
@@ -218,7 +204,6 @@
   ["Совместимость","Compatibility"],
   ["Примечания","Notes"],
   ["Вопросы и помощь","Questions and support"],
-  ["К проектам","Back to projects"],
   ["К каталогу","Back to catalog"],
   ["Обратная навигация","Back navigation"],
   ["Источник сведений","Source"],
@@ -228,7 +213,6 @@
   ["Русский","Russian"],
   ["Сравнить оригинал и перевод","Compare original and Russian versions"],
   ["Оригинал","Original"],
-  ["Проект не найден","Project not found"],
   ["Проверьте название игры в каталоге.","Check the game title in the catalog."],
   ["Здесь появятся выпуски команды.","Team releases will appear here."],
   ["Текст","Text"],
@@ -256,7 +240,6 @@
   ["Локальный черновик. Его видите только вы.","Local draft. Only you can see it."],
   ["К редактору","Open editor"],
   ["Открыть сайт","Open site"],
-  ["Нет сохранённого черновика. Показана основная версия.","No saved draft. Showing the published version."],
   ["В системе включено уменьшение движения.","Reduced motion is enabled in your system settings."],
   ["Не удалось воспроизвести музыку. Попробуйте ещё раз.","Couldn’t play the music. Please try again."],
   ["Играет Night Shift. Громкость можно изменить в настройках.","Playing Night Shift. Adjust the volume in settings."],
@@ -314,14 +297,15 @@
   ["Плёнка порвалась. Попробуй ещё раз.","The film snapped. Try again."]]);
   const canonical = v => v.trim().replace(/\s+/g,' ');
   const overlay = id => en && window.RTLC_CATALOG_EN && Object.hasOwn(window.RTLC_CATALOG_EN,id) ? window.RTLC_CATALOG_EN[id] : {};
-  const displayFields = ['title','version','summary','gameDescription','install','credits','compatible','changelog','notes','gameVersion','genre','type','access','status','tags','boostyTags','reviews'];
+  const displayFields = ['title','version','summary','gameDescription','install','credits','compatible','changelog','notes','gameVersion','gameBuild','compatibility','genre','type','access','status','tags','boostyTags','reviews'];
   const project = p => {
     if (!en || !p) return p;
     const r = overlay(p.id), result = {...p};
     for (const k of displayFields) if (Object.hasOwn(r,k)) result[k]=r[k];
     return result;
   };
-  if (en) for (const p of window.RTLC_CATALOG || []) {
+  const catalog = window.RTLC_CATALOG;
+  if (en) for (const p of (Array.isArray(catalog) ? catalog : catalog?.projects || [])) {
     const row=overlay(p.id);
     // Canonical taxonomy can appear in dropdowns or cards without the project context.
     for(const k of ['genre','type','access','status','tags','boostyTags']) {
@@ -347,7 +331,7 @@
     if((m=s.match(/^Дорожка (\d+)(?:: (.+))?$/)))return 'Lane '+m[1]+(m[2]?': '+(m[2]==='пусто'?'empty':m[2]):'');
     if((m=s.match(/^Попытки: (\d+)$/)))return 'Lives: '+m[1];
     if((m=s.match(/^Слово (.+?) · (.+) · цель: (.+)$/)))return 'Word '+m[1]+' · '+m[2]+' · target: '+m[3];
-    if((m=s.match(/^(HELP|ABOUT|TEAM|GAME|PROJECTS|EXIT) \/ [А-ЯЁ ]+ (?:—|–|-) (.+)$/)))return m[1]+' · '+lookup(m[2]);
+    if((m=s.match(/^(HELP|ABOUT|TEAM|GAME|CATALOG|EDITOR|EXIT) \/ [А-ЯЁ ]+ (?:—|–|-) (.+)$/)))return m[1]+' · '+lookup(m[2]);
     if(/^(?:Буква |Собрано:|Лови «|Пауза\.|Победа!|Плёнка порвалась)/.test(s))return s.replace(/Буква на месте\./g,'Letter collected.').replace(/Буква потеряна\./g,'Missed a letter.').replace(/Собрано: «([^»]+)»\./g,'Completed: $1.').replace(/Лови «([^»]+)»\./g,'Catch “$1”.').replace(/Дорожки:/g,'Lanes:').replace(/пусто/g,'empty').replace('Пауза.','Paused.').replace('Плёнка порвалась. Попробуй ещё раз.','The film snapped. Try again.').replace('Победа! Все три слова собраны. Субтитры возвращаются на плёнку.','You got all three words! The subtitles are back on the film.');
     // Compound labels in summaries and mini-cards; keep punctuation/English names intact.
     if(/[·]/.test(s))return s.split('·').map(part=>part.replace(/[^\s][\s\S]*[^\s]|[^\s]/,piece=>dict.get(piece)||piece)).join('·');
@@ -356,9 +340,11 @@
   const translate = s => en && typeof s==='string' ? s.replace(/\S(?:[\s\S]*\S)?/,value=>{const key=canonical(value),out=lookup(key);return out===key?value:out;}) : s;
   window.RTLC_I18N={lang,en,translate,overlay,project};
   if(!en)return;
-  document.querySelector('meta[name="description"]').content='Meet RTLC TEAM, explore Russian fan translations for games, find installation guides and contact us about localizing your game.';
-  document.querySelector('meta[property="og:title"]').content='RTLC TEAM • Russian game translations';
-  document.querySelector('meta[property="og:description"]').content='Explore Russian fan translations, voice packs and mods from RTLC TEAM.';
+  if (!document.documentElement.dataset.entryRoute || document.documentElement.dataset.entryRoute === 'home') {
+    document.querySelector('meta[name="description"]').content='Explore Russian game translations from RTLC TEAM: dialogue, redrawn textures, Cyrillic fonts and voice acting. Browse releases or get installation help.';
+    document.querySelector('meta[property="og:title"]').content='RTLC TEAM • Russian game translations';
+    document.querySelector('meta[property="og:description"]').content='Find a Russian translation for your game and check what the release includes: text, textures, fonts or voice acting.';
+  }
   document.querySelector('meta[property="og:locale"]').content='en_US';
   const skip='script,style,noscript,svg,textarea,[lang=ru],.term-echo';
   const attrs=['aria-label','alt','title','placeholder','data-tip'];

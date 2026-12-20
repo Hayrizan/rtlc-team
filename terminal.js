@@ -4,7 +4,8 @@
     HELP: ['ПОМОЩЬ', 'СПРАВКА', '?'],
     ABOUT: ['О НАС', 'О ПРОЕКТЕ', 'ИНФО'],
     TEAM: ['КОМАНДА', 'СОСТАВ'],
-    PROJECTS: ['ПРОЕКТЫ', 'ИГРЫ'],
+    CATALOG: ['КАТАЛОГ', 'ИГРЫ'],
+    EDITOR: ['РЕДАКТОР'],
     GAME: ['ИГРА', 'АРКАДА'],
     EXIT: ['ВЫХОД', 'ЗАКРЫТЬ'],
   };
@@ -50,11 +51,11 @@
   }
 
   function records(kind) {
-    const data = window.RTLC_DATA?.[kind];
+    const data = kind === 'catalog' ? window.RTLC_DATA?.projects : window.RTLC_DATA?.team;
     const list = node('ul', 'records');
     if (Array.isArray(data)) {
       for (const record of data) {
-        if (kind === 'projects' && record?.title) {
+        if (kind === 'catalog' && record?.title) {
           list.append(item([record.title, record.status].filter(Boolean).join(' · '),
             record.id != null ? '#game/' + encodeURIComponent(String(record.id)) : null));
         }
@@ -66,7 +67,7 @@
     const group = node('div');
     if (list.childElementCount) group.append(list);
     else group.append(node('p', null, 'Записей в этом разделе пока нет.'));
-    const a = node('a', 'link', kind === 'projects' ? 'Открыть каталог' : 'Открыть раздел команды');
+    const a = node('a', 'link', kind === 'catalog' ? 'Открыть каталог' : 'Открыть раздел команды');
     a.href = '#' + kind;
     a.addEventListener('click', close);
     group.append(a);
@@ -88,7 +89,8 @@
           HELP: 'показать команды',
           ABOUT: 'узнать, что такое RTLC TEAM',
           TEAM: 'посмотреть команду',
-          PROJECTS: 'открыть список переводов',
+          CATALOG: 'открыть список переводов',
+          EDITOR: 'открыть редактор каталога',
           GAME: 'запустить секретную аркаду',
           EXIT: 'закрыть терминал',
         };
@@ -104,8 +106,11 @@
       case 'TEAM':
         entry(records('team'));
         break;
-      case 'PROJECTS':
-        entry(records('projects'));
+      case 'EDITOR':
+        location.assign(new URL('editor.html',document.baseURI));
+        return;
+      case 'CATALOG':
+        entry(records('catalog'));
         break;
       case 'GAME':
         showGame();
@@ -143,7 +148,7 @@
     shortcuts.setAttribute('role', 'group');
     shortcuts.setAttribute('aria-label', 'Быстрые команды');
     for (const [cmd, aliases] of Object.entries(COMMANDS)) {
-      shortcuts.append(button(aliases[0], () => run(cmd)));
+      if (cmd !== 'EDITOR') shortcuts.append(button(window.RTLC_I18N?.en ? cmd : aliases[0], () => run(cmd)));
     }
     const form = node('form', 'form');
     const prompt = node('label', 'prompt', '>');

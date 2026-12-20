@@ -57,7 +57,7 @@ i[data-icon],span[data-icon]{display:inline-flex;align-items:center;font-style:n
 .brand-body small{display:block;line-height:1;font-size:clamp(.65rem,.7vw,.78rem);color:#e1d3fd;letter-spacing:.015em;font-weight:700;font-variant:all-small-caps}
 .monitor-logo{width:clamp(38px,3vw,54px);height:auto;filter:drop-shadow(0 1px 7px #c049ff65)}
 .brand-bear{width:clamp(38px,3.2vw,52px);height:clamp(38px,3.2vw,52px);object-fit:contain;flex:none;filter:drop-shadow(0 1px 7px #c049ff65)}
-.nav,.nav a,.top-tools,.head-socials,.nav-socials,[data-socials]{display:flex;align-items:center}
+.nav,.nav a,.top-tools,.head-socials,[data-socials]{display:flex;align-items:center}
 .nav{justify-content:center;gap:clamp(2px,.5vw,9px);margin-inline:auto}
 .nav a{white-space:nowrap;padding:.68em clamp(8px,.86vw,17px);gap:.52em;font-weight:700;font-size:clamp(.875rem,.92vw,1.02rem);border-radius:13px;border:1px solid transparent;transition:background .2s,box-shadow .2s;line-height:1.2}
 .nav a .icon{width:1.4em;height:1.4em}
@@ -65,7 +65,6 @@ i[data-icon],span[data-icon]{display:inline-flex;align-items:center;font-style:n
 .nav a[aria-current=page]{background:linear-gradient(105deg,#9229ab,#5826a4);border-color:#e766ffa6;box-shadow:inset 0 0 10px #dd60fd73,0 4px 20px #c13df442;color:white}
 .top-tools{gap:4px}
 [data-socials]{gap:9px}
-.nav-socials{display:none}
 .head-socials{padding-right:7px;gap:7px}
 .social{--service:#7150ce;display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:11px;color:#fff;transition:filter .25s,transform .25s,box-shadow .25s}
 .social:hover{filter:brightness(1.2);transform:translateY(-2px)}
@@ -106,6 +105,18 @@ i[data-icon],span[data-icon]{display:inline-flex;align-items:center;font-style:n
 .features>a:hover{transform:translateY(-2px)}
 .features b{display:block;line-height:1.2;font-size:clamp(.98rem,1.04vw,1.17rem);letter-spacing:-.018em}
 .features small{display:block;color:var(--muted);margin-top:6px;line-height:1.33;font-size:clamp(.88rem,.93vw,1rem)}
+
+/* Site destinations: one card per action, distinct from the scene's book spines. */
+.site-sections{padding-block:clamp(20px,2.4vw,36px)}
+.site-sections h2{color:var(--muted);font:700 .78rem/1.3 Inter,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:12px}
+.site-sections .features{align-items:stretch;gap:clamp(8px,1vw,15px);padding:0}
+.site-sections .features>a{min-width:0;gap:12px;padding:clamp(12px,1.15vw,19px);border:1px solid #49405f;border-radius:14px;background:linear-gradient(145deg,#211c37d9,#141429e8);align-items:center}
+.site-sections .features>a::after{display:none}
+.site-sections .features>a:is(:hover,:focus-visible){border-color:#b381bb;background:linear-gradient(145deg,#332449,#1b172f)}
+.site-sections .features .icon{width:clamp(26px,2.2vw,38px)}
+.section-guide[id^="help-"]{scroll-margin-block-start:calc(var(--head) + 1rem)}
+.section-guide .btn{margin-top:1rem}
+@media(min-width:901px){.scene .stack{top:63%;height:22.2%}}
 
 /* Games carousel and team stats */
 .modules{display:grid;grid-template-columns:minmax(0,1fr) clamp(282px,20vw,370px);gap:clamp(15px,1.25vw,27px);align-items:stretch}
@@ -174,7 +185,6 @@ footer{padding:26px 0 20px}
 #slide .compare input{flex:1;max-width:400px}
 .gallery-controls{margin-top:8px;display:flex;justify-content:center;align-items:center;gap:18px}
 #counter{font-variant-numeric:tabular-nums;color:var(--muted)}
-.compact-books{display:none}
 @media(min-width:1900px){
   .hero-copy{width:36%}
 }
@@ -217,7 +227,6 @@ footer{padding:26px 0 20px}
   :root{--head:72px;--edge:30px}
   .nav{display:none;position:absolute;top:calc(100% + 7px);right:0;width:min(390px,94vw);padding:14px;border:1px solid #794e9e9c;border-radius:20px;background:#12112bf9;box-shadow:0 24px 70px #03051aba;max-height:calc(100dvh - var(--head) - 30px);overflow-y:auto}
   .nav.open{display:grid;gap:5px}
-  .nav-socials{display:flex;margin-top:5px;border-top:1px solid #b486ff4d;padding-top:12px}
   .nav a{padding:12px 15px;font-size:1rem}
   .nav a i[data-icon]{display:flex}
   .nav a.social{padding:0;width:42px}
@@ -247,14 +256,6 @@ footer{padding:26px 0 20px}
   .hero-copy{width:36%;margin-left:4%}
 }
 @media(max-width:900px){
-  .compact-books{display:block;border:1px solid #673c8c;border-radius:13px;background:#1a1631;margin-top:12px}
-  .compact-books summary{display:flex;gap:12px;align-items:center;list-style:none;padding:13px 15px;cursor:pointer;font-weight:700}
-  .compact-books summary .icon{color:var(--pink)}
-  .compact-books summary i:last-child{margin-left:auto}
-  .compact-books[open] summary i:last-child{transform:rotate(180deg)}
-  .compact-books summary::-webkit-details-marker{display:none}
-  #bookList a{display:flex;flex-wrap:wrap;gap:5px 16px;align-items:center;justify-content:space-between;padding:11px 15px;color:var(--pink);border-top:1px solid #9785ce26}
-  #bookList a small{color:var(--muted)}
   .lower{grid-template-columns:1fr 1.08fr;gap:14px}
   .hero-copy{width:39%;margin-left:4%}
   .hero-copy .actions{flex-wrap:wrap;gap:10px}

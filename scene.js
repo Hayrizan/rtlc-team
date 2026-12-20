@@ -3,17 +3,22 @@
   const $ = id => document.getElementById(id);
   const scene=$('scene'), quality=$('quality'), root=document.documentElement;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const compact=matchMedia('(max-width: 959px)');
+  const connection=navigator.connection;
   const sounds=window.RTLC_SOUND;
   const read=(name,fallback)=>{try{return localStorage.getItem(name) ?? fallback;} catch {return fallback;}};
   const save=(name,value)=>{try{localStorage.setItem(name,value);}catch{}};
   const levels = {off:'Эффекты отключены',low:'Низкое качество',medium:'Среднее качество',high:'Высокое качество'};
   const previous = read('rtlc.effects.v2','auto');
   quality.value=Object.hasOwn(levels,previous) ? previous : 'auto';
-  const weak = navigator.connection?.saveData || navigator.deviceMemory<=4 || navigator.hardwareConcurrency<=4;
+  function automaticQuality(){
+    if (reduced.matches || connection?.saveData) return 'off';
+    const weak = [navigator.hardwareConcurrency,navigator.deviceMemory].some(n=>n>0 && n<=4);
+    return weak?'low':compact.matches?'medium':'high';
+  }
   function setQuality(){
-    const auto=weak?'low':(innerWidth<960?'medium':'high');
-    const chosen=reduced.matches?'off':quality.value==='auto'?auto:quality.value;
-    root.dataset.quality=chosen;
+    const chosen=reduced.matches?'off':quality.value==='auto'?automaticQuality():quality.value;
+    if(root.dataset.quality!==chosen) root.dataset.quality=chosen;
     $('qualityHint').textContent=reduced.matches?'В системе включено уменьшение движения.':quality.value==='auto'?'Сейчас: '+levels[chosen].toLowerCase()+'.':'';
     $('qualityHint').hidden=!$('qualityHint').textContent;
     if(chosen==='low'||chosen==='off'){scene.style.removeProperty('--px');scene.style.removeProperty('--py');}
@@ -29,9 +34,12 @@
   document.addEventListener('rtlc-view',checkPause);
   document.addEventListener('visibilitychange',checkPause);
   document.addEventListener('toggle',checkPause,true);
-  reduced.addEventListener?.('change',setQuality);
+  for (const query of [reduced,compact]) {
+    if (query.addEventListener) query.addEventListener('change',setQuality);
+    else query.addListener(setQuality);
+  }
+  connection?.addEventListener?.('change',setQuality);
   quality.addEventListener('change',()=>{save('rtlc.effects.v2',quality.value);setQuality();});
-  window.addEventListener('resize',setQuality,{passive:true});
   setQuality();
   let toastTimer;
   function toast(message){
@@ -112,6 +120,7 @@
     if(ev.pointerType!=='mouse' || pointerFrame || scene.classList.contains('paused'))return;
     pointerFrame=requestAnimationFrame(()=>{
       pointerFrame=0;
+      if(scene.classList.contains('paused'))return;
       const rect=scene.getBoundingClientRect();
       if(!rect.width || !rect.height)return;
       const x=(ev.clientX-rect.left)/rect.width-.5, y=(ev.clientY-rect.top)/rect.height-.5;

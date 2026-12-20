@@ -1,13 +1,13 @@
 (() => {
   'use strict';
   const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-  function url(value) {
-    if (typeof value !== 'string' || /[\s\x00-\x1f\x7f\\]/.test(value)) return '';
-    if (/^https?:\/\//i.test(value)) {
-      try { const u = new URL(value); return u.hostname && !u.username && !u.password ? value : ''; }
-      catch { return ''; }
-    }
-    return /^(?:\.{1,2}\/|\/(?!\/)|[\p{L}\p{N}_-][\p{L}\p{N}_.-]*\/|[\p{L}\p{N}_-][\p{L}\p{N}_.-]*\.[a-z0-9]+(?:[?#]|$))/iu.test(value) ? value : '';
+  const schema = window.RTLC_RELEASE_SCHEMA;
+  const url = schema.resource;
+  const ui = (ru,en) => window.RTLC_I18N?.en ? en : ru;
+  function size(src, fallback) {
+    const pair = window.RTLC_IMAGE_DIMENSIONS?.[src.replace(/^\.\//,'')];
+    const [w,h] = Array.isArray(pair) && pair.length===2 && pair.every(v=>Number.isSafeInteger(v) && v>0) ? pair : fallback;
+    return 'width="'+w+'" height="'+h+'"';
   }
   const texts = value => (Array.isArray(value) ? value : typeof value === 'string' ? value.split(/\r?\n/) : []).filter(v=>typeof v==='string' && v.trim());
   const icon = name => window.rtlcIcon?.(name) || '';
@@ -27,11 +27,13 @@
   window.RTLC_DETAIL = (p, backLink='#catalog') => {
     if (!p || typeof p !== 'object') return '';
     p=window.RTLC_I18N?.project(p) || p;
-    const back = /^#(?:catalog|projects)(?:\?.*)?$/.test(backLink) ? backLink : '#catalog';
-    const title = p.title || p.ru || 'Карточка проекта';
+    const back = /^#catalog(?:\?.*)?$/.test(backLink) ? backLink : '#catalog';
+    const title = p.title || p.ru || ui('Карточка релиза','Release details');
     const translated = !window.RTLC_I18N?.en && p.ru && p.ru !== title ? p.ru : '';
     const image = url(p.image), steam = url(p.steam), boosty = url(p.boosty), paid = url(p.paidUrl), free = url(p.download);
-    const support = 'https://t.me/RTLC_Team';
+    const help = schema.links(p);
+    const gameBuild = p.gameBuild || p.gameVersion, platform = p.compatibility || p.compatible;
+    const features = schema.active(p).map(x=>schema.label(x,Boolean(window.RTLC_I18N?.en)));
     const source = url(p.source);
     const fileVersion = p.version;
     const underworld = p.id === 'ultima-underworld' || p.id === 'ultima-underworld-ii';
@@ -48,26 +50,28 @@
     const install = list(texts(p.install),'ol') + (underworld ? `<p>${link('https://github.com/PQMarine/UnderworldRevisited','Underworld Revisited на GitHub','','external')}</p>` : '');
     const history = list(texts(p.changelog));
     const credits = list(texts(p.credits)) + (oldGames ? `<p>${link(oldGames,'Оригинальный перевод и обновления на Old-Games.RU','','external')}</p>` : '');
-    const info = cell('Версия перевода',fileVersion) + cell('Дата',date(p.date),true) + cell('Версия игры',p.gameVersion) +
-      cell('Жанр',p.genre) + cell('Состав',p.type) + cell('Доступ',p.access);
+    const info = cell('Версия перевода',fileVersion) + cell('Дата',date(p.date),true) +
+      cell(ui('Обновлено','Updated'),date(p.updatedAt),true) + cell('Версия игры',gameBuild) +
+      cell('Жанр',p.genre) + cell('Состав',features.length ? `<ul class="detail-components">${features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>` : p.type,Boolean(features.length)) + cell('Доступ',p.access);
     const progress = Object.entries(p.progress && typeof p.progress==='object' && !Array.isArray(p.progress) ? p.progress : {})
       .filter(([name,pct])=>name.trim() && Number.isInteger(pct) && pct>=0 && pct<=100)
       .map(([name,pct])=>`<div class="detail-progress"><span>${esc(name)}</span><b>${pct}%</b><progress aria-label="${esc(name)}" value="${pct}" max="100">${pct}%</progress></div>`).join('');
     const galleryItems = (Array.isArray(p.screenshots) ? p.screenshots : typeof p.screenshots === 'string' ? p.screenshots.split(/\r?\n/) : [])
       .map((raw,i)=>({src:url(raw),i})).filter(x=>x.src);
-    const gallery = galleryItems.length ? `<div class="detail-gallery">${galleryItems.map(({src,i})=>`<button type="button" class="detail-thumb" data-slide="${i}" aria-label="Открыть скриншот ${i+1}"><img src="${esc(src)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>` : '';
-    const compatibility = (p.compatible ? `<p>${esc(p.compatible)}</p>` : '') +
+    const gallery = galleryItems.length ? `<div class="detail-gallery">${galleryItems.map(({src,i})=>`<button type="button" class="detail-thumb" data-slide="${i}" aria-label="Открыть скриншот ${i+1}"><img src="${esc(src)}" ${size(src,[1920,1080])} alt="" loading="lazy" decoding="async"></button>`).join('')}</div>` : '';
+    const compatibility = (platform ? `<p>${esc(platform)}</p>` : '') +
       (steam ? `<p>${link(steam,'Системные требования игры в Steam','','steam')}</p>` : '');
     const qa = questions([
-      ...(p.compatible || p.gameVersion ? [['С какими версиями игры работает перевод?',(p.gameVersion ? `<p>Версия игры: ${esc(p.gameVersion)}.</p>` : '') + (p.compatible ? `<p>${esc(p.compatible)}</p>` : '')]] : []),
-      ['Куда сообщить об ошибке?',`<p>Укажите версии игры и перевода, опишите, где возникла ошибка, и приложите скриншот, если можете.</p><p>${link(support,'Сообщить в Telegram','','telegram')}</p>`],
+      ...(platform || gameBuild ? [['С какими версиями игры работает перевод?',(gameBuild ? `<p>Версия игры: ${esc(gameBuild)}.</p>` : '') + (platform ? `<p>${esc(platform)}</p>` : '')]] : []),
+      ['Куда сообщить об ошибке?',`<p>Укажите версии игры и перевода, опишите, где возникла ошибка, и приложите скриншот, если можете.</p><p>${link(help.report,ui('Сообщить об ошибке','Report a problem'),'','chat')}</p>`],
     ]);
     const gameCopy = texts(p.gameDescription).map(t=>`<p class="detail-copy">${esc(t)}</p>`).join('');
     const gameLink = link(steam || url(p.officialUrl),'Страница игры','','external');
-    const aboutGame = gameCopy + (gameLink ? `<p>${gameLink}</p>` : '') || '<p>Описание игры ещё не добавлено.</p>';
+    const aboutGame = gameCopy + (gameLink ? `<p>${gameLink}</p>` : '');
     const translationCopy = texts(p.summary).map(t=>`<p class="detail-copy">${esc(t)}</p>`).join('');
-    const installation = install ? `<h3>Установка</h3>${install}` :
+    const instructions = install ? `<h3>Установка</h3>${install}` :
       boosty ? `<p>${link(boosty,'Инструкция в публикации на Boosty','','boosty')}</p>` : '';
+    const installation = instructions + `<p class="detail-help">${link(help.install,ui('Помощь с установкой','Installation help'),'','book')}</p>`;
     const screenshotsLink = boosty && galleryItems.length<4
       ? `<p>${link(boosty,'Открыть публикацию со скриншотами на Boosty','','boosty')}</p>` : '';
     const trustedPost = (src) => {
@@ -92,7 +96,7 @@
       return original ? [`<figure class="detail-review">${reviewBody}<figcaption><b>${esc(r.name)}</b>${link(original,'Комментарий на Boosty','','boosty')}</figcaption></figure>`] : [];
     }).join('');
     const main = panel('Об игре','info',aboutGame) +
-      panel('О переводе и установка','download',translationCopy+installation||'<p>Перевод в работе. Инструкция появится после выхода.</p>') +
+      panel('О переводе и установка','download',translationCopy+installation) +
       panel('Скриншоты','pad',gallery+screenshotsLink) +
       panel('Отзывы к переводу','chat',reviews ? '<div class="detail-reviews">'+reviews+'</div>' : '') +
       panel('История изменений','clock',history) + panel('Авторы','team',credits);
@@ -101,11 +105,11 @@
       panel('Примечания','book',p.notes ? `<p class="detail-copy">${esc(p.notes)}</p>` : '') +
       panel('Вопросы и помощь','chat',qa);
     return `<article class="detail-view">
-      <nav class="detail-breadcrumb" aria-label="Обратная навигация">${link(back,back.startsWith('#projects')?'К проектам':'К каталогу','','arrow')}</nav>
+      <nav class="detail-breadcrumb" aria-label="Обратная навигация">${link(back,'К каталогу','','arrow')}</nav>
       <header class="detail-hero${image ? ' detail-hero-art' : ''}">
-        ${image ? `<img class="detail-backdrop" src="${esc(image)}" alt="" fetchpriority="high"><img class="detail-cover" src="${esc(image)}" alt="" decoding="async">` : ''}
+        ${image ? `<img class="detail-backdrop" src="${esc(image)}" ${size(image,[460,215])} alt="" decoding="async"><img class="detail-cover" src="${esc(image)}" ${size(image,[460,215])} alt="" decoding="async" fetchpriority="high">` : ''}
         <div class="detail-lead">
-          <div class="detail-kicker">RTLC TEAM <span aria-hidden="true">/</span> ${esc(p.type || 'Проект')}</div>
+          <div class="detail-kicker">RTLC TEAM <span aria-hidden="true">/</span> ${esc(p.type || ui('Русификатор','Russian localization'))}</div>
           <h1>${esc(title)}</h1>${translated ? `<p class="detail-translated">${esc(translated)}</p>` : ''}
           ${tags}${actions ? `<div class="actions detail-actions">${actions}</div>` : ''}
         </div>

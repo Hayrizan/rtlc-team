@@ -40,6 +40,8 @@ for(const route of [...routes,'editor.html','404.html']){
 }
 for(const name of local)ok(await exists(name),'missing local file '+name);
 const home=await read('index.html');
+const heroCopy=home.match(/<div class="hero-copy">([\s\S]*?)<\/div>/)?.[1];
+ok(/<h1\b/.test(heroCopy) && !/<(?:a|button)\b/.test(heroCopy),'hero keeps its title without repeated navigation');
 const sitemap=await read('sitemap.xml');
 const robots=await read('robots.txt');
 ok((sitemap.match(/<loc>/g)||[]).length===routes.length,'sitemap count');
@@ -116,6 +118,8 @@ if(process.argv.includes('--browser')){
   ok(await js('!document.querySelector("#draft")'),'draft absent');
   for(const lang of ['ru','en']){
    await go('',lang);
+   ok(await js('document.documentElement.lang==='+JSON.stringify(lang)+' && !document.querySelector(".hero-copy :is(a,button,.actions)")'),'hero actions absent '+lang);
+   ok(await js('document.querySelector(".hero-copy h1")?.textContent.trim()==="RTLC TEAM" && document.querySelector(".hero-copy p")?.getBoundingClientRect().height>0'),'hero copy stays visible '+lang);
    ok(await js('!document.querySelector(".site-sections,#release-comparison,.cmp-card,#sections-heading")'),'retired home blocks absent '+lang);
    ok(await js('Array.from(document.querySelectorAll("#books .book"),a=>a.hash).join("|")')==='#catalog|#team|#support','book navigation '+lang);
    ok(await js('Array.from(document.querySelectorAll("#nav a[data-page]"),a=>a.dataset.page).join("|")')==='home|catalog|team|support','header navigation '+lang);
@@ -136,6 +140,7 @@ if(process.argv.includes('--browser')){
    for(const route of ['','catalog/','team/','support/','game/homebody/']) {
     await go(route,width===390?'en':'ru');
     await layout(route+' '+width);
+    if(!route)ok(await js('!document.querySelector(".hero-copy :is(a,button,.actions)")'),'no repeated hero buttons at '+width);
     ok(await js('Array.from(document.querySelectorAll("img")).every(i=>i.hasAttribute("width")&&i.hasAttribute("height"))'),route+' no missing image dimensions');
    }
   }

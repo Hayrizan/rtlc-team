@@ -78,7 +78,6 @@
   ["Спросить котика о переводах","Ask the cat about translation"],
   ["Мур?","Purr?"],
   ["Переводим игры на русский","We translate games into Russian"],
-  ["Наши переводы","Explore our translations"],
   ["Выбор команды","Team picks"],
   ["Наши релизы","Our releases"],
   ["Все переводы","All translations"],

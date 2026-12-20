@@ -189,7 +189,7 @@ window.RTLC_CATALOG_EN = {
       "Textures",
       "Voice-over"
     ],
-    "notes": "The free edition translates the text. The exclusive edition adds translated textures, text-to-speech and additional lines. See the full release post for access details.",
+    "notes": "The free edition translates the text. The exclusive edition adds localized textures, Russian voice-over, and additional lines. See the full release post for access details.",
     "compatible": "v0.3.1 or later, according to the author of the free edition"
   },
   "gamble-with-your-friends": {
@@ -235,7 +235,7 @@ window.RTLC_CATALOG_EN = {
   },
   "finding-frankie": {
     "gameDescription": "Frankie’s parkour show turns deadly. Survive its obstacle courses and stay out of sight of the show’s cast.",
-    "summary": "Free Russian dub made using AI-generated voices.",
+    "summary": "Free Russian voice-over.",
     "type": "Voice-over",
     "status": "Released",
     "access": "Free",
@@ -254,7 +254,7 @@ window.RTLC_CATALOG_EN = {
   },
   "the-invincible": {
     "gameDescription": "Astrobiologist Yasna searches for a missing crew on Regis III. Inspired by Stanisław Lem’s work, this retrofuturistic adventure lets your decisions shape the expedition’s outcome.",
-    "summary": "Free Russian dub made using AI-generated voices.",
+    "summary": "Free Russian voice-over.",
     "type": "Voice-over",
     "status": "Released",
     "access": "Free",

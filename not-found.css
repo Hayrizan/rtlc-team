@@ -1,0 +1,24 @@
+/* A quiet, standalone terminal when a project-page address cannot be resolved. */
+.lost-page{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:#101021}
+.lost-header{display:flex;justify-content:space-between;align-items:center;min-height:var(--head);gap:1rem;padding:.65rem var(--edge);background:#0d0e23;border-bottom:1px solid #a48ff02b}
+.lost-header .brand{font-size:clamp(1.2rem,2.1vw,1.8rem)}
+.lost-languages{display:inline-flex;border:1px solid #62547b;border-radius:8px;overflow:hidden}
+.lost-languages button{min-width:42px;min-height:40px;padding:.3rem .6rem;color:var(--muted);font-size:.8rem;font-weight:700}
+.lost-languages button[aria-pressed=true]{color:var(--pink);background:#352440}
+.lost-languages button:hover{color:white;background:#382b52}
+.lost-languages button:focus-visible{outline-offset:-3px}
+.lost-main{min-height:0;flex:1;display:grid;place-items:center;padding:clamp(2rem,7vw,6rem) max(16px,4vw);background:linear-gradient(110deg,#090a1fe8,#100b22b8),url('assets/hero.webp') center/cover no-repeat}
+.lost-terminal{width:min(100%,42rem);border:1px solid #715695;border-radius:18px;overflow:hidden;background:#101124;box-shadow:0 12px 72px #040518af,0 0 0 4px #181527ae}
+.lost-chrome,.lost-prompt{font:700 .8rem/1.5 ui-monospace,'Cascadia Code',Consolas,monospace}
+.lost-chrome{display:flex;align-items:center;gap:.7rem;padding:.9rem clamp(1.15rem,4vw,2.5rem);color:#e2d6f1;background:#1f1933;border-bottom:1px solid #4e3e66}
+.lost-led{width:.56rem;height:.56rem;border-radius:50%;background:var(--cyan);box-shadow:0 0 .65rem #83e9ff7d}
+.lost-screen{padding:clamp(1.3rem,5vw,3rem) clamp(1.15rem,4vw,2.5rem);background:radial-gradient(ellipse at 100% 0%,#34203d66,transparent 58%),linear-gradient(145deg,#14172b,#0d1021)}
+.lost-prompt{display:flex;gap:.6em;align-items:baseline;color:var(--pink);letter-spacing:.06em;font-size:clamp(.85rem,2vw,1rem)}
+.lost-prompt span{color:var(--cyan)}
+.lost-prompt::after{content:'';align-self:center;width:.48em;height:1.04em;background:currentColor;opacity:.7}
+.lost-screen h1{margin-top:1.1rem;font-size:clamp(1.85rem,5.5vw,3.55rem);text-wrap:balance}
+#error-status{margin-top:.7rem;color:var(--muted);max-width:36em}
+.lost-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:clamp(1.4rem,3vw,2rem)}
+.lost-actions .btn{min-height:46px;padding:.7rem 1.12rem}
+@media(max-width:420px){.lost-actions{display:grid}.lost-header{padding-inline:1rem}}
+@media(prefers-reduced-motion:reduce){.lost-page .btn{transition:none}.lost-page .btn:is(:active,:hover){transform:none}}

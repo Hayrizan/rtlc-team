@@ -113,10 +113,15 @@ async function buildSite() {
   }
   const section=(title,body)=>`<section class="panel detail-section"><h2>${esc(title)}</h2>${body}</section>`;
   const intro=(title,desc)=>`<div class="page-intro"><h1>${esc(title)}</h1><p>${esc(desc)}</p></div>`;
-  const metaText={catalog:['Каталог русификаторов','Русские локализации RTLC TEAM. Выберите игру, чтобы узнать состав перевода и перейти к установке.'],team:['О команде','Как RTLC TEAM работает над русской локализацией игр и где связаться с командой.'],support:['Установка и поддержка','Как установить русификатор RTLC TEAM, проверить совместимость и сообщить об ошибке.']};
+  const metaText={catalog:['Каталог русификаторов','Русские локализации RTLC TEAM. Выберите игру, чтобы узнать состав перевода и перейти к установке.'],team:['О команде','Русская локализация инди-игр от RTLC TEAM. Портфолио, команда и контакт для разработчиков.'],support:['Установка и поддержка','Как установить русификатор RTLC TEAM, проверить совместимость и сообщить об ошибке.']};
   function simple(key,content){const [title,desc]=metaText[key];stage(key,`${title} · RTLC TEAM`,desc,intro(title,desc)+content);}
   simple('catalog',section('Все релизы',`<ul>${games.map(g=>`<li><a href="game/${g.id}/">${esc(g.title)}</a>${g.type?' · '+esc(g.type):''}</li>`).join('\n')}</ul>`));
-  simple('team',section('Над чем мы работаем','<p>Переводим диалоги, интерфейс и подсказки, перерисовываем надписи на текстурах и адаптируем шрифты под кириллицу. В отдельных релизах есть нейроозвучка или озвучка актёрами. Точный состав указан в карточке игры.</p>')+section('Связь с командой',`<p>${makeLink('https://t.me/RTLC_Team','Чат RTLC в Telegram')}</p><p><a href="catalog/">Посмотреть русификаторы</a></p>`));
+  const sections={window:{}};
+  runInNewContext(read('sections.js'),sections,{timeout:2000,filename:'sections.js'});
+  if(typeof sections.window.RTLC_DEVELOPERS!=='function')throw Error('Missing developer section renderer.');
+  const developers=sections.window.RTLC_DEVELOPERS({staticPage:true});
+  if(!developers.includes('id="developers"'))throw Error('Missing developer section anchor.');
+  simple('team',section('Над чем мы работаем','<p>Переводим диалоги, интерфейс и подсказки, перерисовываем надписи на текстурах и адаптируем шрифты под кириллицу. Состав перевода указан в карточке каждой игры.</p>')+section('Связь с командой',`<p>${makeLink('https://t.me/RTLC_Team','Чат RTLC в Telegram')}</p><p><a href="catalog/">Посмотреть русификаторы</a></p>`)+developers);
   simple('support',section('Как установить перевод','<ol><li>Откройте <a href="catalog/">карточку своей игры</a> и перейдите к публикации команды.</li><li>Сверьте платформу и версию игры с требованиями выпуска.</li><li>Скачайте архив и следуйте инструкции именно к этому переводу.</li></ol>')+section('Если что-то не работает',`<p>Укажите игру, её версию, версию русификатора и шаг, на котором возникла ошибка. По возможности добавьте снимок экрана.</p><p>${makeLink('https://t.me/RTLC_Team','Написать команде')}</p>`));
   for (const g of games) {
     const title=`${g.title} · Русификатор RTLC TEAM`;
@@ -130,7 +135,7 @@ async function buildSite() {
       section('Установка',(instructions.length?`<ol>${instructions.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:'')+`<p>${actions.join(' · ')}</p><p><a href="support/">Помощь с установкой</a></p>`), image(g)||external(g.image)||'assets/hero.webp');
   }
   files.set('editor.html',metadata(read('editor.html'),{title:'Редактор каталога · RTLC TEAM',desc:'Локальный редактор каталога русификаторов RTLC TEAM.',route:'editor.html',index:false}));
-  let err=`<!doctype html>\n<html lang="ru">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <link rel="icon" href="${abs('assets/rtlc-bear-icon.png')}">\n  <link rel="stylesheet" href="${abs('site.css')}">\n</head>\n<body><main class="wrap page"><section class="panel detail-section"><p>RTLC TEAM / 404</p><h1>Страница не найдена</h1><p>Адрес мог измениться. Перейдите в каталог, чтобы найти свою игру.</p><p><a href="${abs('catalog/')}">Каталог русификаторов</a> · <a href="${base}">Главная</a></p></section></main></body>\n</html>\n`;
+  const err=read('404.html');
   files.set('404.html',metadata(err,{title:'Страница не найдена · RTLC TEAM',desc:'Этот адрес недоступен. Перейдите в каталог русификаторов RTLC TEAM.',route:'404.html',index:false}));
   const routes=['','catalog/','team/','support/',...games.map(g=>`game/${g.id}/`)];
   files.set('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map(route=>`  <url><loc>${esc(abs(route))}</loc></url>`).join('\n')}\n</urlset>\n`);

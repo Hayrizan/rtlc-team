@@ -48,6 +48,12 @@
   const defaults = window.RTLC_DEFAULTS || {team:[]};
   const team = Array.isArray(base.team) ? base.team : defaults.team;
   window.RTLC_DATA = {projects,team,categories};
+  const developerLink = document.querySelector('[data-developer-link]');
+  if (developerLink && window.RTLC_I18N?.lang === 'en') {
+    const url = new URL(developerLink.getAttribute('href'),document.baseURI);
+    url.searchParams.set('lang','en');
+    developerLink.href = url.href;
+  }
   const outlets = [
     ['discord','Discord','https://discord.com/invite/6Hbr8G28SN'],
     ['boosty','Boosty','https://boosty.to/rtlc'],
@@ -188,6 +194,8 @@
     if(!$('gallery').open)$('gallery').showModal();
   }
   $('page').addEventListener('click',e=>{
+    const copy = e.target.closest('[data-copy-email]');
+    if (copy) { window.RTLC_COPY_DEVELOPER_EMAIL(copy); return; }
     const btn=e.target.closest('[data-slide]');if(!btn || !lastProject)return;
     const arr=Array.isArray(lastProject.screenshots)?lastProject.screenshots:String(lastProject.screenshots||'').split(/\r?\n/);
     gallery=arr.map((value,i)=>({src:imageURL(value?.ru || value?.src || value),original:imageURL(value?.original || lastProject.originals?.[i]),i})).filter(x=>x.src);
@@ -209,7 +217,7 @@
     const hash=location.hash.slice(1) || document.documentElement.dataset.entryRoute || 'home';
     const [path,query]=hash.split('?');
     const [key,id]=path.split('/');
-    const view=Object.hasOwn(names,key) || key==='game' ? key : 'home';
+    const view=key==='developers' ? 'team' : Object.hasOwn(names,key) || key==='game' ? key : 'home';
     lastProject = view==='game'?projects.find(p=>p.id===id):null;
     const page=$('page');
     hideAll();
@@ -232,7 +240,8 @@
     if(!wantSearch && event)$('main').focus({preventScroll:true});
     wantSearch=false;
     const topic = new URLSearchParams(query).get('topic');
-    const target = view==='support' && ['install','report'].includes(topic) ? $('help-'+topic) : null;
+    const target = key==='developers' ? $('developers') :
+      view==='support' && ['install','report'].includes(topic) ? $('help-'+topic) : null;
     if (target) { target.focus({preventScroll:true}); target.scrollIntoView({block:'start'}); }
     else window.scrollTo({top:0,behavior:'instant'});
     priorRoute=location.hash;

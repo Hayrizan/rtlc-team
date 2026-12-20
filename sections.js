@@ -8,6 +8,41 @@
     request:'https://boosty.to/rtlc/posts/376bce65-dcf7-41a5-83ce-9a819ffbf329',
     youtube:'https://www.youtube.com/@rtlc.localization',
   };
+  const DEVELOPER_EMAIL = 'Hayrizan@gmail.com';
+  const DEVELOPER_COPY = {
+    ru: {
+      title:'Для разработчиков',
+      subtitle:'Хотите добавить официальный русский язык в свою игру? Давайте сотрудничать.',
+      lead:'RTLC TEAM занимается полной русской локализацией инди-игр. Мы не просто переводим строки в таблице — мы адаптируем игру целиком, чтобы она ощущалась родной для русскоязычной аудитории:',
+      services:[
+        ['Текст и диалоги','живая литературная адаптация, сохранение стиля, юмора и контекста, строгая вычитка.'],
+        ['Графика и текстуры','перерисовка вывесок, постеров, элементов интерфейса и игровых логотипов с сохранением оригинального стиля.'],
+        ['Шрифты','подбор кириллических аналогов или доработка ваших шрифтов и атласов.'],
+      ],
+      platforms:'Мы готовы подключиться на любом этапе — от релиза в Steam, GOG и EGS до обновления уже вышедшей игры.',
+      portfolio:'Посмотреть наши работы',
+      copy:'Скопировать',
+      copyLabel:'Копировать адрес электронной почты',
+      copied:'Скопировано!',
+      failed:'Адрес выделен. Скопируйте его вручную.',
+    },
+    en: {
+      title:'For Developers',
+      subtitle:'Looking to add an official Russian localization to your game? Let’s work together.',
+      lead:'RTLC TEAM provides end-to-end Russian localization for indie games. We go beyond raw text translation to make sure your game feels native to Russian-speaking players:',
+      services:[
+        ['Text & Dialogue','Natural, context-aware translation that preserves your game’s tone, humor, and nuance, followed by thorough proofreading.'],
+        ['Textures & UI','Redrawing in-game signage, posters, UI assets, and logos while staying faithful to the original art direction.'],
+        ['Fonts','Selecting matching Cyrillic typefaces or extending your custom fonts and font atlases.'],
+      ],
+      platforms:'Whether you’re preparing for launch on Steam, GOG, or Epic Games Store, or updating an existing release, we’d love to help bring your game to Russian-speaking players.',
+      portfolio:'View our portfolio',
+      copy:'Copy email',
+      copyLabel:'Copy email address',
+      copied:'Copied!',
+      failed:'Email address selected. Copy it manually.',
+    },
+  };
   const PEOPLE = [
     {name:'Hayrizan',role:'Перевод и локализация',projects:[],avatar:'',url:''},
     {name:'Dima_Looper',role:'Участник команды',projects:[],avatar:'',url:''},
@@ -62,6 +97,46 @@
 
   window.RTLC_DEFAULTS = {team: PEOPLE.map(p=>({...p,projects:[...p.projects]}))};
 
+  const developerCopy = () => DEVELOPER_COPY[window.RTLC_I18N?.lang === 'en' ? 'en' : 'ru'];
+
+  function developerIntro(copy, catalog, heading) {
+    return heading+'<p class="developer-subtitle">'+esc(copy.subtitle)+'</p><p>'+esc(copy.lead)+'</p><ul>'+
+      copy.services.map(([label,body])=>'<li><strong>'+esc(label)+':</strong> '+esc(body)+'</li>').join('')+
+      '</ul><p>'+esc(copy.platforms)+'</p><a class="btn secondary" href="'+catalog+'">'+icon('pad')+esc(copy.portfolio)+'</a>';
+  }
+  window.RTLC_DEVELOPERS = ({staticPage = false} = {}) => {
+    const copy = staticPage ? DEVELOPER_COPY.ru : developerCopy();
+    const en = copy === DEVELOPER_COPY.en;
+    const heading = '<h2 id="developers-title">'+esc(copy.title)+'</h2>';
+    const english = staticPage
+      ? '<details class="developer-translation" lang="en"><summary>Read in English</summary>'+
+        developerIntro(DEVELOPER_COPY.en,'catalog/?lang=en','<h3>'+esc(DEVELOPER_COPY.en.title)+'</h3>')+'</details>'
+      : '';
+    return '<section class="panel section-developers" id="developers" tabindex="-1" aria-labelledby="developers-title">'+
+      '<div class="developer-offer">'+developerIntro(copy,en?'catalog/?lang=en':'catalog/',heading)+english+'</div>'+
+      '<div class="developer-contact">'+
+      '<div class="developer-address"><a href="mailto:'+DEVELOPER_EMAIL+'" id="developer-email">'+DEVELOPER_EMAIL+'</a>'+
+      (staticPage ? '' : '<button type="button" class="developer-copy" data-copy-email aria-label="'+esc(copy.copyLabel)+'">'+esc(copy.copy)+'</button>')+
+      '</div>'+(staticPage ? '' : '<p class="developer-copy-status" id="developer-copy-status" role="status"></p>')+
+      '</div></section>';
+  };
+  window.RTLC_COPY_DEVELOPER_EMAIL = async button => {
+    const panel = button.closest('#developers');
+    const address = panel.querySelector('#developer-email');
+    const result = panel.querySelector('#developer-copy-status');
+    result.textContent = '';
+    try {
+      await navigator.clipboard.writeText(address.textContent);
+      result.textContent = developerCopy().copied;
+    } catch {
+      const selection = window.getSelection(), range = document.createRange();
+      range.selectNodeContents(address);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      result.textContent = developerCopy().failed;
+    }
+  };
+
   function renderTeam(team, projects) {
     const cards = team.filter(p=>text(p?.name)).map(p=>{
       const profiles = MEMBER_LINKS.get(cleanKey(p.name));
@@ -83,18 +158,14 @@
         ${profiles ? '' : a(p.url,'Ссылка участника','external')}
       </article>`;
     });
-    return header('О команде','Команда RTLC','Переводим игры на русский: работаем с диалогами и интерфейсом, перерисовываем текстуры и адаптируем шрифты для кириллицы. Для отдельных релизов готовим нейроозвучку или записываем голоса актёров.','team') +
+    return header('О команде','Команда RTLC','Переводим игры на русский: работаем с диалогами и интерфейсом, перерисовываем текстуры и адаптируем шрифты для кириллицы.','team') +
+      window.RTLC_DEVELOPERS() +
       (cards.length ? `<div class="section-members">${cards.join('')}</div>` : '') +
       `<section class="panel section-story">
         ${eyebrow('Как мы работаем','book')}<h2>От реплик до вывесок</h2>
         <p>Сначала разбираемся, где игрок встречает текст: в разговоре, меню, записке или прямо на вывеске. После перевода проверяем его в игре: реплика должна подходить персонажу, а надпись читаться на своём месте.</p>
         <p>В карточке релиза указываем, кто переводил игру и какую часть работы выполнила наша команда. Если мы адаптировали существующий перевод, отдельно отмечаем его авторов.</p>
         ${a('#catalog','Посмотреть переводы','pad')}
-      </section>
-      <section class="panel section-call">
-        ${icon('chat')}<div><h2>Разработчикам</h2>
-        <p>Хотите обсудить русскую локализацию вашей игры? Напишите нам в Telegram или Discord. Ссылку на игру и пару слов о проекте можно прислать сразу.</p></div>
-        ${a(SOCIALS.chat,'Связаться с командой','telegram','btn primary')}
       </section>
       <section class="panel section-call">
         ${icon('chat')}<div><h2>Хочешь помочь с переводом?</h2>

@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="https://hayrizan.github.io/rtlc-team/assets/rtlc-bear-icon.png">
-  <link rel="stylesheet" href="https://hayrizan.github.io/rtlc-team/site.css">
+  <base href="/rtlc-team/">
+  <link rel="icon" href="assets/rtlc-bear-icon.png">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="not-found.css">
+  <script defer src="not-found.js"></script>
   <title>Страница не найдена · RTLC TEAM</title>
   <meta name="description" content="Этот адрес недоступен. Перейдите в каталог русификаторов RTLC TEAM.">
   <link rel="canonical" href="https://hayrizan.github.io/rtlc-team/404.html">
@@ -18,5 +21,33 @@
   <meta property="og:url" content="https://hayrizan.github.io/rtlc-team/404.html">
   <meta name="twitter:card" content="summary_large_image">
 </head>
-<body><main class="wrap page"><section class="panel detail-section"><p>RTLC TEAM / 404</p><h1>Страница не найдена</h1><p>Адрес мог измениться. Перейдите в каталог, чтобы найти свою игру.</p><p><a href="https://hayrizan.github.io/rtlc-team/catalog/">Каталог русификаторов</a> · <a href="https://hayrizan.github.io/rtlc-team/">Главная</a></p></section></main></body>
+<body class="lost-page">
+  <header class="lost-header">
+    <a class="identity" href="./" id="error-brand" aria-label="RTLC TEAM: на главную">
+      <img class="brand-bear" src="assets/rtlc-bear-icon.png" width="48" height="48" alt="">
+      <span class="brand">RTLC <em>TEAM</em></span>
+    </a>
+    <div class="lost-languages" id="error-languages" role="group" aria-label="Язык сайта" hidden>
+      <button type="button" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="true">RU</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+    </div>
+  </header>
+  <main class="lost-main">
+    <section class="lost-terminal" aria-labelledby="error-title">
+      <div class="lost-chrome">
+        <span class="lost-led" aria-hidden="true"></span>
+        <span id="error-caption">Ночная мастерская / терминал</span>
+      </div>
+      <div class="lost-screen">
+        <p class="lost-prompt"><span>RTLC:// &gt;</span> ERROR 404</p>
+        <h1 id="error-title">Страница не найдена</h1>
+        <p id="error-status">Файл удалён или переехал в другой сектор.</p>
+        <nav class="lost-actions" id="error-nav" aria-label="Куда перейти">
+          <a class="btn primary" id="error-catalog" href="catalog/">К русификаторам</a>
+          <a class="btn secondary" id="error-home" href="./">На главную</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+</body>
 </html>

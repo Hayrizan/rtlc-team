@@ -40,6 +40,10 @@ for(const route of [...routes,'editor.html','404.html']){
 }
 for(const name of local)ok(await exists(name),'missing local file '+name);
 const home=await read('index.html');
+const team=await read('team/index.html');
+ok(/<section\b[^>]*\bid="developers"/.test(team),'static team developer anchor');
+ok(team.includes('mailto:Hayrizan@gmail.com'),'static developer contact');
+ok(/href="(?:\.\/)?team\/(?:\?lang=(?:ru|en))?#developers"/.test(home),'home developer link');
 const heroCopy=home.match(/<div class="hero-copy">([\s\S]*?)<\/div>/)?.[1];
 ok(/<h1\b/.test(heroCopy) && !/<(?:a|button)\b/.test(heroCopy),'hero keeps its title without repeated navigation');
 const sitemap=await read('sitemap.xml');
@@ -55,9 +59,10 @@ ok(!home.includes('id="draft"')&&!/href="[^"]*editor\.html"/.test(home.split('<f
 console.log('PASS static: '+routes.length+' indexable pages, '+local.size+' local link/resource targets, '+checks+' assertions');
 
 if(process.argv.includes('--browser')){
- const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.woff':'font/woff','.xml':'application/xml'};
+ const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.woff':'font/woff','.woff2':'font/woff2','.xml':'application/xml'};
  const originPath='/rtlc-team/';
  let proc,ws;
+ const expected404=originPath+'foo/bar/baz', notFound=[];
  const server=createServer(async(req,res)=>{
   try{
    const u=new URL(req.url,'http://127.0.0.1');
@@ -68,7 +73,12 @@ if(process.argv.includes('--browser')){
    res.setHeader('content-type',mime[path.extname(target)]||'application/octet-stream');
    res.setHeader('content-security-policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'; media-src 'self'; font-src 'self';");
    res.end(await fs.readFile(target));
-  }catch{res.writeHead(404).end();}
+  }catch{
+   if(req.headers['sec-fetch-dest']==='document'||(req.headers.accept||'').includes('text/html')){
+    res.writeHead(404,{'content-type':'text/html; charset=utf-8'});
+    res.end(await read('404.html'));
+   }else res.writeHead(404).end();
+  }
  });
  const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'rtlc-site-chrome-'));
  try{
@@ -89,7 +99,11 @@ if(process.argv.includes('--browser')){
    if(pending.has(m.id)){const [yes,no]=pending.get(m.id);pending.delete(m.id);m.error?no(Error(m.error.message)):yes(m.result);}
    if(m.method==='Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);
    if(m.method==='Runtime.consoleAPICalled' && m.params.type==='error')errors.push(m.params.args.map(a=>a.description||a.value).join(' '));
-   if(m.method==='Network.responseReceived' && m.params.response.url.startsWith(url) && m.params.response.status>=400) missing.push(m.params.response.url);
+   if(m.method==='Network.responseReceived' && m.params.response.url.startsWith(url) && m.params.response.status>=400){
+    const u=new URL(m.params.response.url);
+    if(u.pathname===expected404&&m.params.type==='Document'&&m.params.response.status===404)notFound.push(u.pathname);
+    else missing.push(m.params.response.url);
+   }
   };
   await new Promise((ok,no)=>{ws.onopen=ok;ws.onerror=no;});
   const send=(method,params={})=>new Promise((yes,no)=>{const id=++seq;pending.set(id,[yes,no]);ws.send(JSON.stringify({id,method,params}));});
@@ -148,9 +162,60 @@ if(process.argv.includes('--browser')){
   await js('(()=>{const q=document.querySelector(".catalog-controls [name=q]");q.value="Venba";q.dispatchEvent(new Event("input",{bubbles:true}));})()');
   ok(await js('document.querySelectorAll(".catalog-cards > li").length')===1,'search narrows catalog');
   ok(await js('document.querySelector(".catalog-cards h2").textContent')==='Venba','found correct release');
+  await send('Browser.grantPermissions',{origin:testOrigin,permissions:['clipboardReadWrite','clipboardSanitizedWrite']});
+  await send('Page.bringToFront');
+  await send('Emulation.setFocusEmulationEnabled',{enabled:true});
+  async function clickEmail(){
+   const point=await js('(()=>{const b=document.querySelector("[data-copy-email]");b.scrollIntoView({block:"center"});const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()');
+   await send('Input.dispatchMouseEvent',{type:'mousePressed',...point,button:'left',clickCount:1});
+   await send('Input.dispatchMouseEvent',{type:'mouseReleased',...point,button:'left',clickCount:1});
+  }
+  const waitOn=async(condition,label)=>{
+   for(let i=0;i<100;i++){
+    try {if(await js(condition))return;}catch{}
+    await sleep(30);
+   }
+   throw Error(label);
+  };
+  await go('','en');
+  await js('document.querySelector("[data-developer-link]").click()');
+  await waitOn('location.pathname==="/rtlc-team/team/" && location.hash==="#developers" && document.documentElement.lang==="en" && Boolean(document.querySelector("[data-copy-email]"))','English footer did not open developer block');
+  ok(await js('document.querySelector("#developers").getBoundingClientRect().top>=0 && document.querySelector("#developers").getBoundingClientRect().top<innerHeight/2'),'developer anchor scrolled into view');
+  ok(await js('document.querySelector("#developer-email").getAttribute("href")==="mailto:Hayrizan@gmail.com" && document.querySelector("#developers a[href^=catalog]").href.includes("/rtlc-team/catalog/")'),'developer email and portfolio routes');
+  await clickEmail();
+  await waitOn('document.querySelector("#developer-copy-status")?.textContent==="Copied!"','clipboard confirmation not shown');
+  ok(await js('navigator.clipboard.readText().then(s=>s==="Hayrizan@gmail.com")'),'copied exact email address');
+  await send('Page.navigate',{url:url+'?lang=ru#team'});
+  await waitOn('location.hash==="#team" && document.documentElement.lang==="ru" && Boolean(document.querySelector("[data-copy-email]"))','legacy Russian team route');
+  ok(await js('document.querySelector("#developers").textContent.includes("\u0414\u043b\u044f \u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u0447\u0438\u043a\u043e\u0432")'),'Russian developer label on legacy team route');
+  await clickEmail();
+  await waitOn('document.querySelector("#developer-copy-status")?.textContent==="\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e!"','Russian clipboard confirmation not shown');
+  const errorAddress=testOrigin+expected404;
+  const response=await fetch(errorAddress,{headers:{accept:'text/html'}});
+  ok(response.status===404 && (await response.text()).includes('id="error-title"'),'nested document is HTTP 404');
+  const errorReady=async()=>{
+   for(let i=0;i<100;i++){
+    try {if(await js('location.pathname==='+JSON.stringify(expected404)+' && document.readyState==="complete" && Boolean(document.querySelector("#error-languages[data-ready]"))'))return;}catch{}
+    await sleep(30);
+   }
+   throw Error('Nested 404 was not initialized');
+  };
+  await js('localStorage.setItem("rtlc.ui.language","en")');
+  await viewport(320,840);
+  await send('Page.navigate',{url:errorAddress});
+  await errorReady();
+  ok(await js('document.documentElement.lang==="en" && document.querySelector("#error-title").textContent.includes("Page not found")'),'404 uses saved English');
+  await layout('nested 404 English 320');
+  await js('document.querySelector("#error-languages [data-lang=ru]").click()');
+  ok(await js('document.documentElement.lang==="ru" && localStorage.getItem("rtlc.ui.language")==="ru"'),'404 RU switch persists');
+  await viewport(1440,900);
+  await layout('nested 404 Russian 1440');
+  ok(await js('new URL(document.querySelector("#error-catalog").href).pathname==="/rtlc-team/catalog/" && new URL(document.querySelector("#error-home").href).pathname==="/rtlc-team/"'),'404 actions stay in the project');
+  ok(await js('[...document.styleSheets].some(s=>s.href?.endsWith("/rtlc-team/not-found.css"))'),'404 styles loaded');
+  ok(notFound.length>=1,'real browser received nested HTTP 404');
   ok(!errors.length,errors.join('\n'));
   ok(!missing.length,missing.join('\n'));
-  console.log('PASS browser: all direct routes, RU/EN, three mobile widths, workshop navigation, search; '+checks+' total assertions, zero local 404/JS errors.');
+  console.log('PASS browser: all direct routes, RU/EN, three mobile widths, workshop navigation, search; '+checks+' total assertions, zero unexpected local 404s or JavaScript errors.');
  }finally{
   ws?.close();proc?.kill();await new Promise(r=>server.close(r));
   const ownedTmp=path.resolve(tmp);

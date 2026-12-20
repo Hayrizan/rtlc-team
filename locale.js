@@ -23,10 +23,10 @@
   const dict = new Map([["Перейти к содержимому","Skip to content"],
   ["Русская локализация игр","Russian game localization"],
   ["Переводим диалоги, перерисовываем вывески и подбираем шрифты для кириллицы.","We translate dialogue, redraw signs and adapt game fonts for Cyrillic."],
-  ["Помимо текста и графики, работаем со звуком: готовим нейроозвучку или записываем реплики с актёрами. Состав перевода указан в карточке игры.","We also work with audio, producing AI-generated voice tracks or recording actors. Each release lists what its patch includes."],
+  ["Переводим игровой текст, перерисовываем графику и адаптируем шрифты. Состав перевода указан в карточке игры.","We translate in-game text, redraw artwork and adapt fonts. Each release lists what its translation includes."],
   ["Выберите, где читать о новых переводах и обновлениях.","Choose where to follow new translations and patch updates."],
   ["Русские переводы игр. Найдите игру по названию или выберите состав перевода.","Find a Russian patch by game title or by what the translation includes."],
-  ["Переводим игры на русский: работаем с диалогами и интерфейсом, перерисовываем текстуры и адаптируем шрифты для кириллицы. Для отдельных релизов готовим нейроозвучку или записываем голоса актёров.","We localize games into Russian, translating dialogue and menus, redrawing textures and adapting fonts for Cyrillic. Some releases also feature AI-generated voices or performances by voice actors."],
+  ["Переводим игры на русский: работаем с диалогами и интерфейсом, перерисовываем текстуры и адаптируем шрифты для кириллицы.","We localize games into Russian, translating dialogue and menus, redrawing textures and adapting fonts for Cyrillic."],
   ["Напиши в чат, чем хочешь помочь: переводом, работой с графикой, озвучкой или проверкой игры.","Tell us how you’d like to help: translation, artwork, voice acting or playtesting."],
   ["Посмотреть переводы","Explore our translations"],
   ["Игра не найдена","Game not found"],
@@ -36,7 +36,6 @@
   ["Найдите игру в каталоге и откройте карточку перевода.","Find your game in the catalog and open its release page."],
   ["Сверьте магазин и версию игры с указанной совместимостью. Если данных нет, уточните их в чате команды.","Check the supported storefront and game version. If they aren’t listed, ask in the team chat."],
   ["Скачайте архив по ссылке в карточке и следуйте инструкции именно этого выпуска: способ установки зависит от игры.","Download the archive from the release page and follow that release’s instructions. Installation steps vary by game."],
-  ["Нейроозвучка","AI voiceover"],
   ["Живая озвучка","Human voice acting"],
   ["RTLC TEAM, на главную","RTLC TEAM home"],
   ["Навигация по сайту","Main navigation"],
@@ -137,8 +136,7 @@
   ["В карточке релиза указываем, кто переводил игру и какую часть работы выполнила наша команда. Если мы адаптировали существующий перевод, отдельно отмечаем его авторов.","Each release credits the people behind it and describes our contribution. When we adapt an existing translation, we credit its original translators."],
   ["Хочешь помочь с переводом?","Want to help translate a game?"],
   ["Написать в Telegram","Talk to us on Telegram"],
-  ["Разработчикам","For developers"],
-  ["Хотите обсудить русскую локализацию вашей игры? Напишите нам в Telegram или Discord. Ссылку на игру и пару слов о проекте можно прислать сразу.","Interested in a Russian translation of your game? Get in touch on Telegram or Discord. A link to your game and a little about the project are a good place to start."],
+  ["Для разработчиков","For Developers"],
   ["Связаться с командой","Contact the team"],
   ["Связь с командой","Contact the team"],
   ["Перевод не запускается, текст не помещается на экране или осталась английская строка? Напиши нам, где это случилось.","Patch won’t load? Text cut off or still in English? Let us know where you saw it."],
@@ -210,7 +208,7 @@
   ["Текст","Text"],
   ["Эксклюзив","Exclusive"],
   ["Демо","Demos"],
-  ["Озвучка","Voice acting"],
+  ["Озвучка","Voice-over"],
   ["Локализация","Localization"],
   ["Русификатор","Russian translation"],
   ["Бесплатные","Free"],
@@ -333,9 +331,9 @@
   window.RTLC_I18N={lang,en,translate,overlay,project};
   if(!en)return;
   if (!document.documentElement.dataset.entryRoute || document.documentElement.dataset.entryRoute === 'home') {
-    document.querySelector('meta[name="description"]').content='Explore Russian game translations from RTLC TEAM: dialogue, redrawn textures, Cyrillic fonts and voice acting. Browse releases or get installation help.';
+    document.querySelector('meta[name="description"]').content='Explore Russian game translations from RTLC TEAM: dialogue, redrawn textures, Cyrillic fonts and voice-over. Browse releases or get installation help.';
     document.querySelector('meta[property="og:title"]').content='RTLC TEAM • Russian game translations';
-    document.querySelector('meta[property="og:description"]').content='Find a Russian translation for your game and check what the release includes: text, textures, fonts or voice acting.';
+    document.querySelector('meta[property="og:description"]').content='Find a Russian translation for your game and check what the release includes: text, textures, fonts or voice-over.';
   }
   document.querySelector('meta[property="og:locale"]').content='en_US';
   const skip='script,style,noscript,svg,textarea,[lang=ru],.term-echo';

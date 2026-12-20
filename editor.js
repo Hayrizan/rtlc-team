@@ -85,8 +85,9 @@
           cp[k][stage] = value;
         }
       } else if (type === 'features') {
-        if (!releaseSchema.validFeatures(v)) invalid();
-        cp[k] = v.slice();
+        const current = Array.isArray(v) ? v.map(releaseSchema.normalizeFeature) : v;
+        if (!releaseSchema.validFeatures(current)) invalid();
+        cp[k] = current;
       } else if (type === 'reviews') {
         if (!Array.isArray(v) || v.length>4 || v.some(x=>!object(x) ||
           typeof x.name!=='string' || typeof x.text!=='string' || typeof x.url!=='string' || !safeURL(x.url))) invalid();
@@ -256,7 +257,7 @@
     const pack = group('Состав локализации'), grid = make('div','field-grid');
     featureBoxes = releaseSchema.features.map(name => {
       const label = make('label','check'), input = make('input');
-      input.type='checkbox'; input.value=name;
+      input.type='checkbox'; input.value=name; input.dataset.releaseFeature='';
       input.checked=Array.isArray(record.features) && record.features.includes(name);
       label.append(input,document.createTextNode(name)); grid.append(label);
       return {input,initial:input.checked};

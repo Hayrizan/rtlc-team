@@ -41,6 +41,16 @@ test('new fields, dimensions and support endpoints render in Russian and English
     assert.equal(w.RTLC_DETAIL({...p,updatedAt:'2026-02-30'}).includes('datetime="2026-02-30"'),false);
   }
 });
+test('generic dubbing tags do not imply actor-recorded voice-over',()=>{
+  const w=page(),s=w.RTLC_RELEASE_SCHEMA;
+  for(const id of ['finding-frankie','the-invincible']){
+    const release=w.RTLC_CATALOG.find(p=>p.id===id);
+    assert.deepEqual([...s.active(release)],['Озвучка']);
+    assert.equal(s.label(s.active(release)[0],true),'Voice-over');
+  }
+  assert.deepEqual([...s.active({features:['Переозвучка']})],['Озвучка']);
+  assert.deepEqual([...s.active({features:['Живая озвучка']})],['Живая озвучка']);
+});
 test('optional links reject unsafe schemes/URLs; metadata is text, not markup',()=>{
   const w=page(), s=w.RTLC_RELEASE_SCHEMA;
   for (const x of ['javascript:alert(1)','data:text/html,test','//example.org','\\\\host/share','https://u:p@example.org/','https://example.org/a b','\t#support']) {

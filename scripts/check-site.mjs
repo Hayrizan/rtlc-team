@@ -112,14 +112,19 @@ if(process.argv.includes('--browser')){
   await viewport(1440,900);
   await go('');
   ok(await js('document.querySelectorAll("#nav a[data-page]").length')===4,'menu contains 4 sections');
-  ok(await js('document.querySelectorAll(".site-sections a").length')===4,'home scenarios');
-  ok(await js('!!document.querySelector("#release-comparison .cmp-card")'),'comparison appears');
   ok(await js('document.querySelector("#featured img").width>0'),'release cover visible');
   ok(await js('!document.querySelector("#draft")'),'draft absent');
-  await js('document.querySelector("[name=rtlc-comparison-side][value=before]").click()');
-  ok(await js('document.querySelector("#cmp-screen img:not([hidden])").src.includes("menu-en")'),'original switch');
-  await js('document.querySelector("[name=rtlc-comparison-side][value=after]").click()');
-  ok(await js('document.querySelector("#cmp-screen img:not([hidden])").src.includes("menu-ru")'),'localized switch');
+  for(const lang of ['ru','en']){
+   await go('',lang);
+   ok(await js('!document.querySelector(".site-sections,#release-comparison,.cmp-card,#sections-heading")'),'retired home blocks absent '+lang);
+   ok(await js('Array.from(document.querySelectorAll("#books .book"),a=>a.hash).join("|")')==='#catalog|#team|#support','book navigation '+lang);
+   ok(await js('Array.from(document.querySelectorAll("#nav a[data-page]"),a=>a.dataset.page).join("|")')==='home|catalog|team|support','header navigation '+lang);
+   ok(await js('document.querySelector("#featured").closest(".modules").previousElementSibling.contains(document.querySelector("#books"))'),'releases follow the workshop scene '+lang);
+   ok(await js('!performance.getEntriesByType("resource").some(r=>/comparison/.test(r.name))'),'no unused comparison requests '+lang);
+   await js('document.querySelector("#books .book").click()');
+   for(let i=0;i<50 && !(await js('location.hash==="#catalog" && !document.getElementById("page").hidden'));i++)await sleep(30);
+   ok(await js('location.hash==="#catalog" && !!document.querySelector("#page .catalog-controls")'),'book opens catalog '+lang);
+  }
   for(const route of routes.slice(1)){
    await go(route,'en');
    ok(await js('document.documentElement.lang==="en" && !document.getElementById("page").hidden'),route+' English route');
@@ -140,7 +145,7 @@ if(process.argv.includes('--browser')){
   ok(await js('document.querySelector(".catalog-cards h2").textContent')==='Venba','found correct release');
   ok(!errors.length,errors.join('\n'));
   ok(!missing.length,missing.join('\n'));
-  console.log('PASS browser: all direct routes, RU/EN, three mobile widths, comparison, search; '+checks+' total assertions, zero local 404/JS errors.');
+  console.log('PASS browser: all direct routes, RU/EN, three mobile widths, workshop navigation, search; '+checks+' total assertions, zero local 404/JS errors.');
  }finally{
   ws?.close();proc?.kill();await new Promise(r=>server.close(r));
   const ownedTmp=path.resolve(tmp);

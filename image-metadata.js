@@ -79,8 +79,6 @@ window.RTLC_IMAGE_DIMENSIONS = {
   "assets/catalog-verified/venba/shot-2.webp": [1440, 810],
   "assets/catalog-verified/venba/shot-3.webp": [1440, 810],
   "assets/catalog-verified/venba/shot-4.webp": [1440, 810],
-  "assets/comparisons/homebody-menu-en.webp": [1380, 305],
-  "assets/comparisons/homebody-menu-ru.webp": [1380, 305],
   "assets/evening.svg": [900, 165],
   "assets/hero.webp": [1774, 887],
   "assets/projects/deep-space/banner.webp": [1040, 260],

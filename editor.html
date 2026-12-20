@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex">
+  <title>Редактор · RTLC TEAM</title>
+  <link rel="icon" href="./assets/rtlc-bear-icon.png">
+  <link rel="stylesheet" href="./editor.css">
+  <script defer src="./catalog.js"></script>
+  <script defer src="./release-content.js"></script>
+  <script defer src="./sections.js"></script>
+  <script defer src="./editor.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">К редактору</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="brand" href="./index.html"><img src="./assets/rtlc-bear-icon.png" alt="" width="42" height="42"><span>RTLC TEAM <small>СТУДИЯ</small></span></a>
+      <a class="button subtle" href="./index.html">На сайт</a>
+    </div>
+  </header>
+  <main class="frame" id="workspace">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <span class="eyebrow"><span aria-hidden="true"></span> Локальное рабочее место</span>
+        <h1 id="page-title">Редактор каталога</h1>
+        <p>Изменения хранятся только в этом браузере и не публикуются. Не добавляйте пароли или личные данные. Скачайте JSON, чтобы сохранить резервную копию.</p>
+      </div>
+      <a class="button primary" href="./index.html?draft=1" target="_blank" rel="noopener">Открыть черновик <span aria-hidden="true">↗</span></a>
+    </section>
+    <div class="transfer" aria-label="Действия с каталогом">
+      <button id="import-button" type="button">Импорт JSON</button>
+      <input id="import-file" type="file" accept=".json,application/json" hidden>
+      <button id="export-json" type="button">Скачать JSON</button>
+      <button id="export-js" type="button">Скачать catalog.js</button>
+      <button id="reset" type="button" class="subtle">Сбросить черновик</button>
+    </div>
+    <p id="feedback" role="status" aria-live="polite"></p>
+    <nav class="tabs" aria-label="Разделы редактора">
+      <button type="button" data-section="projects" aria-pressed="true">Проекты</button>
+      <button type="button" data-section="news" aria-pressed="false">Новости</button>
+      <button type="button" data-section="team" aria-pressed="false">Команда</button>
+      <button type="button" data-section="categories" aria-pressed="false">Категории</button>
+    </nav>
+    <div class="grid">
+      <aside class="panel records" aria-labelledby="record-heading">
+        <h2 id="record-heading">Проекты</h2>
+        <button id="new" type="button" class="create">+ Добавить проект</button>
+        <label for="filter">Поиск по списку</label>
+        <input id="filter" type="search" placeholder="Например, Endacopia">
+        <ul id="records" aria-label="Список записей"></ul>
+      </aside>
+      <section class="panel detail" id="detail" aria-labelledby="detail-heading">
+        <h2 id="detail-heading" tabindex="-1">Проекты</h2>
+        <p id="splash">Выберите запись из списка или создайте новую.</p>
+        <form id="form" hidden></form>
+      </section>
+    </div>
+    <noscript><p>Для редактора нужен JavaScript. Страница не отправляет изменения на сервер.</p></noscript>
+  </main>
+  <footer class="frame footer">RTLC TEAM · Локальные изменения не видны посетителям сайта.</footer>
+</body>
+</html>
